@@ -29,7 +29,7 @@ Request
 | Field                              | Type               | Description
 | ---                                | ---                | ---
 | `title`                            | string             | Required
-| `type`                             | string             | Required: one of 'CourtOrder', 'DataProtection', 'Defamation', 'DMCA', 'LawEnforcementRequest', 'Other', 'PrivateInformation', or 'Trademark'
+| `type`                             | string             | Required: one of 'CourtOrder', 'DataProtection', 'Defamation', 'DMCA', 'LawEnforcementRequest', 'Other', 'PrivateInformation', 'GovernmentRequest', or 'Trademark'
 | `subject`                          | string             | Optional. A short description of the notice and its contents. E.g. "DMCA Notice Regarding Photographs" or "Court Order From Paris Court Re: Hate Speech"
 | `body`                             | string             | Optional. Use this field to submit any additional text provided by the complainant that does not belong properly in any other notice field.  No sensitive information or PII should be included here. E.g., Phone numbers, street addresses, allegedly defamatory language, etc.
 | `date_sent`                        | string             | Any parseable time value, e.g. "2013-05-21", "2013-05-21 10:01:01 -04:00"
@@ -470,7 +470,7 @@ or when requested individually.
 Mappings
 ========
 
-Court Order
+CourtOrder
 -----------
 
 | Ingestion Field Name       | Mapped Field Name              | Removed?
@@ -481,7 +481,7 @@ Court Order
 | `works.infringing_urls`    | `works.targetted_urls`         |
 | `works.copyrighted_urls`   |                                | Yes
 
-Data Protection
+DataProtection
 ---------------
 
 | Ingestion Field Name       | Mapped Field Name                 | Removed?
@@ -535,6 +535,16 @@ PrivateInformation
 | `works.description`        | `works.complaint`                            |
 | `works.infringing_urls`    | `works.urls_with_private_information`        |
 | `works.copyrighted_urls`   |                                              | Yes
+
+GovernmentRequest
+-----------------
+
+| Ingestion Field Name       | Mapped Field Name                            | Removed?
+| ---                        | ---                                          | ---
+| `body`                     | `explanation`                                |
+| `works.description`        | `works.subject`                              |
+| `works.infringing_urls`    | `works.urls_of_original_work`                |
+| `works.copyrighted_urls`   | `works.urls_mentioned_in_request`            |
 
 Trademark
 ---------
