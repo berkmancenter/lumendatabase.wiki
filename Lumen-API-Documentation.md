@@ -26,6 +26,8 @@ Request
 
 **Notice**
 
+**Note**: The notice types must be sent exactly as written here, i.e., CamelCase with no spaces except DMCA which is all-caps.
+
 | Field                              | Type               | Description
 | ---                                | ---                | ---
 | `title`                            | string             | Required
