@@ -1,4 +1,6 @@
-The Lumen API allows 3rd parties to search the database and, if the 3rd party is authorized, submit new notices to Lumen Database.
+The Lumen API allows 3rd parties to search the database and, if the 3rd party has an submitter authentication token, submit new notices to Lumen Database.
+
+Searches are heavily throttled unless you have an authentication token. Please see [] for information about searching with an authentication token.
 
 Request a notice
 ================
@@ -506,6 +508,27 @@ Example Unsuccessful Response
   }
 }
 ```
+
+Search Authentication
+=====================
+
+Requests for notice data or searches through the API are heavily throttled without an Authentication Token. Tokens will be provided by Lumen upon request.
+
+The Authentication Token may be included as a URL Parameter or as an HTTP Request Header.
+
+* URL Parameter: `authentication_token`
+
+```
+curl -kv https://lumendatabase.org/notices/1.json?authentication_token=abc123
+```
+
+* HTTP Request Header: `X-Authentication-Token`
+
+```
+curl -kv -H "X-Authentication-Token: abc123" https://lumendatabase.org/notices/1.json
+```
+
+If the Authentication Token is missing or invalid, the search will succeed unless you send too many requests in too short a time frame, at which point, the response will be returned with HTTP Status 403.
 
 Create notice
 =============
