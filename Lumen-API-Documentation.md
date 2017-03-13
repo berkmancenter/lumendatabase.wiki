@@ -1,562 +1,4 @@
-Create notice
-=============
-
-Submits a new Notice to the Lumen system.
-
-There are several different "Notice Types," these are essentially subclasses of
-the abstract Notice class.  "Notice Types" allow us to track notice-specific
-attributes and create serialized representations with logical attribute names.
-Please see **Notice Type Mapping** below, which defines what attributes are
-remapped for each Notice Type.
-
-An authentication token is required to submit via the API. Please ask
-Lumen staff for your authentication token.
-
-**Method**: `POST`
-
-**Endpoint**: `https://lumendatabase.org/notices`
-
-Request
--------
-
-| Field                  | Type   | Description
-| ---                    | ---    | ---
-| `notice`               | Notice | Required
-| `authentication_token` | string | See Authentication Section
-
-**Notice**
-
-**Note**: The notice types must be sent exactly as written here, i.e., CamelCase with no spaces except DMCA which is all-caps.
-
-| Field                              | Type               | Description
-| ---                                | ---                | ---
-| `title`                            | string             | Required
-| `type`                             | string             | Required: one of 'CourtOrder', 'DataProtection', 'Defamation', 'DMCA', 'LawEnforcementRequest', 'Other', 'PrivateInformation', 'GovernmentRequest', or 'Trademark'
-| `subject`                          | string             | Optional. A short description of the notice and its contents. E.g. "DMCA Notice Regarding Photographs" or "Court Order From Paris Court Re: Hate Speech"
-| `body`                             | string             | Optional. Use this field to submit any additional text provided by the complainant that does not belong properly in any other notice field.  No sensitive information or PII should be included here. E.g., Phone numbers, street addresses, allegedly defamatory language, etc.
-| `date_sent`                        | string             | Any parseable time value, e.g. "2013-05-21", "2013-05-21 10:01:01 -04:00"
-| `language`                         | string             | A two character language code. See "Language" below for the list.
-| `date_received`                    | string             | Any parseable time value, e.g. "2013-05-21", "2013-05-21 10:01:01 -04:00"
-| `source`                           | string             | How did you receive this notice - mail? online form?
-| `topic_ids`                        | [int]              | An array of integers representing `topic_ids` - See **Request a list of Topics** below.
-| `tag_list`                         | string             | Comma separated tags, spaces are OK. Automatically lowercased.
-| `regulation_list`                  | string             | Comma separated regulations / laws relevant to this notice, spaces are OK. Automatically lowercased. Only available for CourtOrder, and LawEnforcementRequest notice types.
-| `jurisidiction_list`               | string             | Comma separated list of jurisdictions, spaces are OK.
-| `action_taken`                     | string             | One of 'Yes', 'No', or 'Partial'.
-| `url_count`                        | string             | This field is used to indicate the total number of URLs contained in a particular Data Protection request. I.e. If the requester asked for the removal of 10 URLs, this should be set to "10". If no value is set, this will display as "unspecified".
-| `request_type`                     | string             | One of 'Agency', 'Civil Subpoena', 'Email', 'Records Preservation', 'Subpoena', 'Warrant'. Valid only for LawEnforcementRequest notices.
-| `mark_registration_number`         | string             | A mark registration number. Valid only for Trademark notices.
-| `works_attributes`                 | [Work]             | A list of Works
-| `entity_notice_roles_attributes`   | [EntityNoticeRole] | A list of EntityNoticeRoles
-| `file_uploads_attributes`          | [FileUpload]       | A list of FileUploads
-
-**Work**
-
-| Field                            | Type              | Description
-| ---                              | ---               | ---
-| `copyrighted_urls_attributes`    | [CopyrightedUrl]  | List of URLs that represent the original work.
-| `kind`                           | string            | Required. Book, movie, video, etc.
-| `description`                    | string            | Description of the work, which may include the copyright holder information
-| `infringing_urls_attributes`     | [InfringingUrl]   | List of URLs which infringe on the work
-
-**CopyrightedURL**
-
-| Field          | Type     | Description
-| ---            | ---      | ---
-| `url`          | string   | A URL that represents the original work.
-
-**InfringingUrl**
-
-| Field          | Type     | Description
-| ---            | ---      | ---
-| `url`          | string   | A URL that infringes upon the Work
-
-**EntityNoticeRole**
-
-| Field                | Type    | Description
-| ---                  | ---     | ---
-| `name`               | string  | The name of the role, one of "principal", "agent", "recipient", "sender", "target", "issuing_court", "plaintiff", "defendant" or "submitter". "recipient" and "sender" are displayed for all Notice Types on the Lumen website after automatic redaction.
-| `entity_id`          | integer | (Optional) The ID of an existing entity. You should not specify the `entity_attributes` values below if you include `entity_id` here.
-| `entity_attributes`  | Entity  | A new entity that has this role on this notice. If you specify `entity_attributes`, you should not specify an `entity_id`
-
-*Note*: If not explicitly provided, submitter and recipient entities will be
-assigned based on the user performing the submission (as identified by the
-authentication token used).
-
-**Entity**
-
-| Field             | Type   | Description
-| ---               | ---    | ---
-| `name`            | string | Required
-| `kind`            | string | one of "organization" or "individual"
-| `address_line_1`  | string |
-| `address_line_2`  | string |
-| `city`            | string |
-| `state`           | string |
-| `zip`             | string |
-| `country_code`    | string | A two-digit ISO country code
-| `phone`           | string |
-| `email`           | string |
-| `url`             | string |
-
-**FileUpload**
-
-File uploading can only be used when submitting as form data. See the **Submitting Data** section below.
-
-| Field             | Type   | Description
-| ---               | ---    | ---
-| `kind`            | string | One of "original" or "supporting"
-| `file`            | string | Path to a file on the client's system.
-
-**Language**
-
-The currently supported two-digit language codes are based on what Google
-Translate supports, and are currently:
-
-| iso | Country            | iso | Country
-| --- | ---                | --- | ---
-| af  | Afrikaans          | ar  | Arabic
-| be  | Belarusian         | bg  | Bulgarian
-| ca  | Catalan; Valencian | cs  | Czech
-| cy  | Welsh              | da  | Danish
-| de  | German             | el  | Greek, Modern
-| en  | English            | eo  | Esperanto
-| es  | Spanish; Castilian | et  | Estonian
-| fa  | Persian            | fi  | Finnish
-| fr  | French             | ga  | Irish
-| gl  | Galician           | hi  | Hindi
-| hr  | Croatian           | ht  | Haitian; Haitian Creole
-| hu  | Hungarian          | id  | Indonesian
-| is  | Icelandic          | it  | Italian
-| iw  | Hebrew             | ja  | Japanese
-| ko  | Korean             | lt  | Lithuanian
-| lv  | Latvian            | mk  | Macedonian
-| ml  | Malayalam          | ms  | Malay
-| mt  | Maltese            | nl  | Dutch
-| no  | Norwegian          | pl  | Polish
-| pt  | Portuguese         | ro  | Romanian
-| ru  | Russian            | si  | Sinhala
-| sk  | Slovak             | sl  | Slovene
-| sq  | Albanian           | sr  | Serbian
-| sv  | Swedish            | sw  | Swahili
-| th  | Thai               | tl  | Tagalog
-| tr  | Turkish            | uk  | Ukrainian
-| vi  | Vietnamese         | yi  | Yiddish
-| yo  | Yoruba             | zh  | Chinese
-
-Submitting Data
-===============
-
-When creating a notice through the API, there are two ways to submit notice data: as form data or as JSON data. Each has advantages and disadvantages described below.
-
-As Form Data
-------------
-
-Form data is useful for attaching files to the notice as the files can be included by name and location on a local drive.
-
-This is the suggested method as it is more efficient at attaching files, which are transmitted as binary data.
-
-**Sample using curl**
-
-In curl, use the @ symbol to specify a local file.
-
-```
-curl -kv \
-     -F "authentication_token=abc123" \
-     -F "notice[type]=Defamation" \
-     -F "notice[title]=Defamation report via form data" \
-     -F "notice[file_uploads_attributes][0][kind]=original" \
-     -F "notice[file_uploads_attributes][0][file]=@Defamation complaint.docx" \
-     -F "notice[works_attributes][0][infringing_urls_attributes][0][url]=http://www.bad.com/people/296" \
-     https://lumendatabase.org/notices
-```
-
-As JSON Data
-------------
-
-JSON data is better if you do not have to submit file attachments as the syntax is simpler.
-
-```
-curl -H "Accept: application/json" \
-     -H "Content-type: application/json" \
-     -d '{ "authentication_token": "abc123", "notice": { "type": "Defamation", "title": "Defamation report via JSON data" } }' \
-     https://lumendatabase.org/notices
-```
-
-Authentication
-==============
-
-Submissions through the API **must** be authenticated by including an 
-Authentication Token. Tokens will be provided by Lumen upon 
-request.
-
-The Authentication Token may be included as a parameter or header.
-
-* Form Data Parameter: `authentication_token`
-
-```
-curl -kv \
-     -F "authentication_token=abc123" \
-     -F "notice[type]=Defamation" \
-     https://lumendatabase.org/notices
-```
-
-* JSON Data Parameter: `authentication_token`
-
-```
-curl -H "Accept: application/json" \
-     -H "Content-type: application/json" \
-     -d '{ "authentication_token": "abc123", "notice": {...} }' \
-     'https://lumendatabase.org/notices'
-```
-
-* Request Header: `X-Authentication-Token`
-
-```
-curl -kv \
-     -H "X-Authentication-Token: abc123" \
-     -F "notice[type]=Defamation" \
-     https://lumendatabase.org/notices
-```
-
-```
-curl -H "Accept: application/json" \
-     -H "Content-type: application/json" \
-     -H "X-Authentication-Token: abc123" \
-     -d '{ "notice": {...} }' \
-     https://lumendatabase.org/notices
-```
-
-If the Authentication Token is missing or invalid, an empty response 
-will be returned with HTTP status 401 (Unauthorized).
-
-In the Example Requests below, we include `-v` as a flag for curl to make the fetching verbose.  
-In order to obtain more information, and for alternatives to `-v`, refer to the curl Unix man page
-by typing `man curl`.
-
-Example Request Using Entity Attributes
-=======================================
-
-form data
----------
-
-```
-curl -kv \
-     -F "authentication_token=abc1234" \
-     -F "notice[type]=DMCA" \
-     -F "notice[title]=DMCA (Copyright) Complaint to Google" \
-     -F "notice[subject]=Infringement Notfication via Blogger Complaint" \
-     -F "notice[date_sent]=2014-07-04" \
-     -F "notice[date_received]=2014-07-04" \
-     -F "notice[source]=Online form" \
-     -F "notice[body]=Victim of Infringement requests removal of content on Blogger." \
-     -F "notice[topic_ids][]=19", \
-     -F "notice[topic_ids][]=27", \
-     -F "notice[tag_list]=movies, disney, youtube", \
-     -F "notice[jurisdiction_list]=US, CA", \
-     -F "notice[action_taken]=Partial", \
-     -F "notice[file_uploads_attributes][0][kind]=original" \
-     -F "notice[file_uploads_attributes][0][file]=@original_file.txt" \
-     -F "notice[file_uploads_attributes][1][kind]=supporting" \
-     -F "notice[file_uploads_attributes][1][file]=@supporting_file.txt" \
-     -F "notice[works_attributes][0][description]=Lion King Video" \
-     -F "notice[works_attributes][0][copyrighted_urls_attributes][0][url]=http://disney.com/lion_king.mp4" \
-     -F "notice[works_attributes][0][copyrighted_urls_attributes][0][url]=http://disney.com/lion_king.mov" \
-     -F "notice[works_attributes][0][infringing_urls_attributes][0][url]=http://youtube.com/bad_url_1" \
-     -F "notice[works_attributes][0][infringing_urls_attributes][0][url]=http://youtube.com/bad_url_2" \
-     -F "notice[works_attributes][0][infringing_urls_attributes][0][url]=http://youtube.com/bad_url_3" \
-     -F "notice[works_attributes][0][infringing_urls_attributes][0][url]=http://youtube.com/bad_url_4" \
-     -F "notice[works_attributes][0][infringing_urls_attributes][0][url]=http://youtube.com/bad_url_5" \
-     -F "notice[entity_notice_roles_attributes][0][name]=recipient" \
-     -F "notice[entity_notice_roles_attributes][0][entity_attributes][name]=Google" \
-     -F "notice[entity_notice_roles_attributes][0][entity_attributes][kind]=organization" \
-     -F "notice[entity_notice_roles_attributes][0][entity_attributes][address_line_1]=1600 Amphitheatre Parkway" \
-     -F "notice[entity_notice_roles_attributes][0][entity_attributes][city]=Mountain View" \
-     -F "notice[entity_notice_roles_attributes][0][entity_attributes][state]=CA" \
-     -F "notice[entity_notice_roles_attributes][0][entity_attributes][zip]=94043" \
-     -F "notice[entity_notice_roles_attributes][0][entity_attributes][country_code]=US" \
-     -F "notice[entity_notice_roles_attributes][1][name]=sender" \
-     -F "notice[entity_notice_roles_attributes][1][entity_attributes][name]=Joe Lawyer" \
-     -F "notice[entity_notice_roles_attributes][1][entity_attributes][kind]=individual" \
-     -F "notice[entity_notice_roles_attributes][1][entity_attributes][address_line_1]=1234 Anystreet St." \
-     -F "notice[entity_notice_roles_attributes][1][entity_attributes][city]=Anytown" \
-     -F "notice[entity_notice_roles_attributes][1][entity_attributes][state]=CA" \
-     -F "notice[entity_notice_roles_attributes][1][entity_attributes][zip]=94044" \
-     -F "notice[entity_notice_roles_attributes][1][entity_attributes][country_code]=US" \
-     https://lumendatabase.org/notices
-```
-
-JSON data
----------
-
-```
-curl -v -H "Accept: application/json" -H "Content-type: application/json" 'https://lumendatabase.org/notices/' -d '{
-  "authentication_token": "abc123",
-  "notice": {
-    "title": "DMCA (Copyright) Complaint to Google",
-    "type": "DMCA",
-    "subject": "Infringement Notfication via Blogger Complaint",
-    "date_sent": "2013-05-22",
-    "date_received": "2013-05-23",
-    "source": "Online form",
-    "topic_ids": [19, 27],
-    "tag_list": "movies, disney, youtube",
-    "jurisdiction_list": "US, CA",
-    "action_taken": "Partial",
-    "works_attributes": [
-      {
-        "description": "Lion King Video",
-        "copyrighted_urls_attributes": [
-          { "url": "http://disney.com/lion_king.mp4" },
-          { "url": "http://disney.com/lion_king.mov" }
-        ],
-        "infringing_urls_attributes": [
-          { "url": "http://youtube.com/bad_url_1" },
-          { "url": "http://youtube.com/bad_url_2" },
-          { "url": "http://youtube.com/bad_url_3" },
-          { "url": "http://youtube.com/bad_url_4" },
-          { "url": "http://youtube.com/bad_url_5" }
-        ]
-      }
-    ],
-    "entity_notice_roles_attributes": [
-      {
-        "name": "recipient",
-        "entity_attributes": {
-          "name": "Google",
-          "kind": "organization",
-          "address_line_1": "1600 Amphitheatre Parkway",
-          "city": "Mountain View",
-          "state": "CA", 
-          "zip": "94043",
-          "country_code": "US"
-        }
-      },
-      {
-        "name": "sender",
-        "entity_attributes": {
-          "name": "Joe Lawyer",
-          "kind": "individual",
-          "address_line_1": "1234 Anystreet St.",
-          "city": "Anytown",
-          "state": "CA",
-          "zip": "94044",
-          "country_code": "US"
-        }
-      }
-    ]
-  }
-}' 
-```
-
-Example Request Using Entity ID
-===============================
-
-form data
----------
-
-```
-curl -kv \
-     -F "authentication_token=abc1234" \
-     -F "notice[type]=DMCA" \
-     -F "notice[title]=DMCA (Copyright) Complaint to Google" \
-     -F "notice[subject]=Infringement Notfication via Blogger Complaint" \
-     -F "notice[date_sent]=2014-07-04" \
-     -F "notice[date_received]=2014-07-04" \
-     -F "notice[source]=Online form" \
-     -F "notice[body]=Victim of Infringement requests removal of content on Blogger." \
-     -F "notice[topic_ids][]=19", \
-     -F "notice[topic_ids][]=27", \
-     -F "notice[tag_list]=movies, disney, youtube", \
-     -F "notice[jurisdiction_list]=US, CA", \
-     -F "notice[action_taken]=Partial", \
-     -F "notice[file_uploads_attributes][0][kind]=original" \
-     -F "notice[file_uploads_attributes][0][file]=@original_file.txt" \
-     -F "notice[file_uploads_attributes][1][kind]=supporting" \
-     -F "notice[file_uploads_attributes][1][file]=@supporting_file.txt" \
-     -F "notice[works_attributes][0][description]=Lion King Video" \
-     -F "notice[works_attributes][0][copyrighted_urls_attributes][0][url]=http://disney.com/lion_king.mp4" \
-     -F "notice[works_attributes][0][copyrighted_urls_attributes][0][url]=http://disney.com/lion_king.mov" \
-     -F "notice[works_attributes][0][infringing_urls_attributes][0][url]=http://youtube.com/bad_url_1" \
-     -F "notice[works_attributes][0][infringing_urls_attributes][0][url]=http://youtube.com/bad_url_2" \
-     -F "notice[works_attributes][0][infringing_urls_attributes][0][url]=http://youtube.com/bad_url_3" \
-     -F "notice[works_attributes][0][infringing_urls_attributes][0][url]=http://youtube.com/bad_url_4" \
-     -F "notice[works_attributes][0][infringing_urls_attributes][0][url]=http://youtube.com/bad_url_5" \
-     -F "notice[entity_id]=1" \
-     https://lumendatabase.org/notices
-```
-
-JSON data
-=========
-
-```
-curl -v -H "Accept: application/json" -H "Content-type: application/json" 'https://lumendatabase.org/notices/' -d '{
-  "authentication_token": "abc123",
-  "notice": {
-    "title": "DMCA (Copyright) Complaint to Google",
-    "type": "DMCA",
-    "subject": "Infringement Notfication via Blogger Complaint",
-    "date_sent": "2013-05-22",
-    "date_received": "2013-05-23",
-    "source": "Online form",
-    "topic_ids": [19, 27],
-    "tag_list": "movies, disney, youtube",
-    "jurisdiction_list": "US, CA",
-    "action_taken": "Partial",
-    "works_attributes": [
-      {
-        "description": "Lion King Video",
-        "copyrighted_urls_attributes": [
-          { "url": "http://disney.com/lion_king.mp4" },
-          { "url": "http://disney.com/lion_king.mov" }
-        ],
-        "infringing_urls_attributes": [
-          { "url": "http://youtube.com/bad_url_1" },
-          { "url": "http://youtube.com/bad_url_2" },
-          { "url": "http://youtube.com/bad_url_3" },
-          { "url": "http://youtube.com/bad_url_4" },
-          { "url": "http://youtube.com/bad_url_5" }
-        ]
-      }
-    ],
-    "entity_id": 1
-  }
-}' 
-```
-
-Successful Responses
-====================
-
-Successful responses will have HTTP status 201 (Created) and include a
-`Location:` HTTP header with the location of the created object.
-
-Example
--------
-
-**Note:** Unimportant headers have been removed.
-
-```
-HTTP/1.1 201 Created 
-Location: http://localhost:3000/notices/4
-Content-Type: application/json; charset=utf-8
-Cache-Control: max-age=0, private, must-revalidate
-Date: Wed, 05 Jun 2013 20:43:34 GMT
-Content-Length: 1
-```
-
-Unsuccessful responses
------------------------
-
-Unsuccessful responses will have HTTP status 422 (Unprocessable Entity) and
-include a JSON response enumerating the validation failures.
-
-Example
--------
-
-```
-{
-  "works":["can't be blank"],
-  "entity_notice_roles":["can't be blank"],
-  "title":["can't be blank"]
-}
-```
-
-Notice Type Mapping
-===================
-
-All notices are added to the system through the API using the same named
-parameters (see **Create Notice** above). However, fields are "mapped"
-depending on the Notice Type when serialized as JSON through a search request
-or when requested individually.
-
-Mappings
-========
-
-CourtOrder
------------
-
-| Ingestion Field Name       | Mapped Field Name              | Removed?
-| ---                        | ---                            | ---
-| `body`                     | `explanation`                  |
-| `regulations`              | `laws_referenced`              |
-| `works.description`        | `works.subject_of_court_order` |
-| `works.infringing_urls`    | `works.targetted_urls`         |
-| `works.copyrighted_urls`   |                                | Yes
-
-DataProtection
----------------
-
-| Ingestion Field Name       | Mapped Field Name                 | Removed?
-| ---                        | ---                               | ---
-| `body`                     | `legal_complaint`                 |
-| `works.description`        | `works.complaint`                 |
-| `works.infringing_urls`    | `works.urls_mentioned_in_request` |
-| `works.copyrighted_urls`   |                                   | Yes
-
-Defamation
-----------
-
-| Ingestion Field Name       | Mapped Field Name              | Removed?
-| ---                        | ---                            | ---
-| `body`                     | `legal_complaint`              |
-| `works.infringing_urls`    | `works.defamatory_urls`        |
-| `works.copyrighted_urls`   |                                | Yes
-
-DMCA
-----
-
-Attributes remain unchanged from ingestion.
-
-LawEnforcementRequest
----------------------
-
-| Ingestion Field Name       | Mapped Field Name                        | Removed?
-| ---                        | ---                                      | ---
-| `body`                     | `explanation`                            |
-| `works.description`        | `works.subject_of_enforcement_request`   |
-| `works.infringing_urls`    | `works.urls_in_request`                  |
-| `works.copyrighted_urls`   | `works.original_work_urls`               |
-| `regulation_list`          | `regulations`                            |
-
-Other
------
-
-| Ingestion Field Name       | Mapped Field Name              | Removed?
-| ---                        | ---                            | ---
-| `body`                     | `explanation`                  |
-| `works.description`        | `works.complaint`              |
-| `works.infringing_urls`    | `works.problematic_urls`       |
-| `works.copyrighted_urls`   | `works.original_work_urls`     |
-
-PrivateInformation
-------------------
-
-| Ingestion Field Name       | Mapped Field Name                            | Removed?
-| ---                        | ---                                          | ---
-| `body`                     | `explanation`                                |
-| `works.description`        | `works.complaint`                            |
-| `works.infringing_urls`    | `works.urls_with_private_information`        |
-| `works.copyrighted_urls`   |                                              | Yes
-
-GovernmentRequest
------------------
-
-| Ingestion Field Name       | Mapped Field Name                            | Removed?
-| ---                        | ---                                          | ---
-| `body`                     | `explanation`                                |
-| `works.description`        | `works.subject`                              |
-| `works.infringing_urls`    | `works.urls_of_original_work`                |
-| `works.copyrighted_urls`   | `works.urls_mentioned_in_request`            |
-
-Trademark
----------
-
-| Ingestion Field Name       | Mapped Field Name       | Removed?
-| ---                        | ---                     | ---
-| `mark_registration_number` |                         |
-| `works.description`        | `marks.description`     |
-| `works.infringing_urls`    | `marks.infringing_urls` |
-| `works.copyrighted_urls`   |                         | Yes
+The Lumen API allows 3rd parties to search the database and, if the 3rd party is authorized, submit new notices to Lumen Database.
 
 Request a notice
 ================
@@ -1064,3 +506,561 @@ Example Unsuccessful Response
   }
 }
 ```
+
+Create notice
+=============
+
+Submits a new Notice to the Lumen system.
+
+There are several different "Notice Types," these are essentially subclasses of
+the abstract Notice class.  "Notice Types" allow us to track notice-specific
+attributes and create serialized representations with logical attribute names.
+Please see **Notice Type Mapping** below, which defines what attributes are
+remapped for each Notice Type.
+
+An authentication token is required to submit via the API. Please ask
+Lumen staff for your authentication token.
+
+**Method**: `POST`
+
+**Endpoint**: `https://lumendatabase.org/notices`
+
+Request
+-------
+
+| Field                  | Type   | Description
+| ---                    | ---    | ---
+| `notice`               | Notice | Required
+| `authentication_token` | string | See Authentication Section
+
+**Notice**
+
+**Note**: The notice types must be sent exactly as written here, i.e., CamelCase with no spaces except DMCA which is all-caps.
+
+| Field                              | Type               | Description
+| ---                                | ---                | ---
+| `title`                            | string             | Required
+| `type`                             | string             | Required: one of 'CourtOrder', 'DataProtection', 'Defamation', 'DMCA', 'LawEnforcementRequest', 'Other', 'PrivateInformation', 'GovernmentRequest', or 'Trademark'
+| `subject`                          | string             | Optional. A short description of the notice and its contents. E.g. "DMCA Notice Regarding Photographs" or "Court Order From Paris Court Re: Hate Speech"
+| `body`                             | string             | Optional. Use this field to submit any additional text provided by the complainant that does not belong properly in any other notice field.  No sensitive information or PII should be included here. E.g., Phone numbers, street addresses, allegedly defamatory language, etc.
+| `date_sent`                        | string             | Any parseable time value, e.g. "2013-05-21", "2013-05-21 10:01:01 -04:00"
+| `language`                         | string             | A two character language code. See "Language" below for the list.
+| `date_received`                    | string             | Any parseable time value, e.g. "2013-05-21", "2013-05-21 10:01:01 -04:00"
+| `source`                           | string             | How did you receive this notice - mail? online form?
+| `topic_ids`                        | [int]              | An array of integers representing `topic_ids` - See **Request a list of Topics** below.
+| `tag_list`                         | string             | Comma separated tags, spaces are OK. Automatically lowercased.
+| `regulation_list`                  | string             | Comma separated regulations / laws relevant to this notice, spaces are OK. Automatically lowercased. Only available for CourtOrder, and LawEnforcementRequest notice types.
+| `jurisidiction_list`               | string             | Comma separated list of jurisdictions, spaces are OK.
+| `action_taken`                     | string             | One of 'Yes', 'No', or 'Partial'.
+| `url_count`                        | string             | This field is used to indicate the total number of URLs contained in a particular Data Protection request. I.e. If the requester asked for the removal of 10 URLs, this should be set to "10". If no value is set, this will display as "unspecified".
+| `request_type`                     | string             | One of 'Agency', 'Civil Subpoena', 'Email', 'Records Preservation', 'Subpoena', 'Warrant'. Valid only for LawEnforcementRequest notices.
+| `mark_registration_number`         | string             | A mark registration number. Valid only for Trademark notices.
+| `works_attributes`                 | [Work]             | A list of Works
+| `entity_notice_roles_attributes`   | [EntityNoticeRole] | A list of EntityNoticeRoles
+| `file_uploads_attributes`          | [FileUpload]       | A list of FileUploads
+
+**Work**
+
+| Field                            | Type              | Description
+| ---                              | ---               | ---
+| `copyrighted_urls_attributes`    | [CopyrightedUrl]  | List of URLs that represent the original work.
+| `kind`                           | string            | Required. Book, movie, video, etc.
+| `description`                    | string            | Description of the work, which may include the copyright holder information
+| `infringing_urls_attributes`     | [InfringingUrl]   | List of URLs which infringe on the work
+
+**CopyrightedURL**
+
+| Field          | Type     | Description
+| ---            | ---      | ---
+| `url`          | string   | A URL that represents the original work.
+
+**InfringingUrl**
+
+| Field          | Type     | Description
+| ---            | ---      | ---
+| `url`          | string   | A URL that infringes upon the Work
+
+**EntityNoticeRole**
+
+| Field                | Type    | Description
+| ---                  | ---     | ---
+| `name`               | string  | The name of the role, one of "principal", "agent", "recipient", "sender", "target", "issuing_court", "plaintiff", "defendant" or "submitter". "recipient" and "sender" are displayed for all Notice Types on the Lumen website after automatic redaction.
+| `entity_id`          | integer | (Optional) The ID of an existing entity. You should not specify the `entity_attributes` values below if you include `entity_id` here.
+| `entity_attributes`  | Entity  | A new entity that has this role on this notice. If you specify `entity_attributes`, you should not specify an `entity_id`
+
+*Note*: If not explicitly provided, submitter and recipient entities will be
+assigned based on the user performing the submission (as identified by the
+authentication token used).
+
+**Entity**
+
+| Field             | Type   | Description
+| ---               | ---    | ---
+| `name`            | string | Required
+| `kind`            | string | one of "organization" or "individual"
+| `address_line_1`  | string |
+| `address_line_2`  | string |
+| `city`            | string |
+| `state`           | string |
+| `zip`             | string |
+| `country_code`    | string | A two-digit ISO country code
+| `phone`           | string |
+| `email`           | string |
+| `url`             | string |
+
+**FileUpload**
+
+File uploading can only be used when submitting as form data. See the **Submitting Data** section below.
+
+| Field             | Type   | Description
+| ---               | ---    | ---
+| `kind`            | string | One of "original" or "supporting"
+| `file`            | string | Path to a file on the client's system.
+
+**Language**
+
+The currently supported two-digit language codes are based on what Google
+Translate supports, and are currently:
+
+| iso | Country            | iso | Country
+| --- | ---                | --- | ---
+| af  | Afrikaans          | ar  | Arabic
+| be  | Belarusian         | bg  | Bulgarian
+| ca  | Catalan; Valencian | cs  | Czech
+| cy  | Welsh              | da  | Danish
+| de  | German             | el  | Greek, Modern
+| en  | English            | eo  | Esperanto
+| es  | Spanish; Castilian | et  | Estonian
+| fa  | Persian            | fi  | Finnish
+| fr  | French             | ga  | Irish
+| gl  | Galician           | hi  | Hindi
+| hr  | Croatian           | ht  | Haitian; Haitian Creole
+| hu  | Hungarian          | id  | Indonesian
+| is  | Icelandic          | it  | Italian
+| iw  | Hebrew             | ja  | Japanese
+| ko  | Korean             | lt  | Lithuanian
+| lv  | Latvian            | mk  | Macedonian
+| ml  | Malayalam          | ms  | Malay
+| mt  | Maltese            | nl  | Dutch
+| no  | Norwegian          | pl  | Polish
+| pt  | Portuguese         | ro  | Romanian
+| ru  | Russian            | si  | Sinhala
+| sk  | Slovak             | sl  | Slovene
+| sq  | Albanian           | sr  | Serbian
+| sv  | Swedish            | sw  | Swahili
+| th  | Thai               | tl  | Tagalog
+| tr  | Turkish            | uk  | Ukrainian
+| vi  | Vietnamese         | yi  | Yiddish
+| yo  | Yoruba             | zh  | Chinese
+
+Submitting Data
+===============
+
+When creating a notice through the API, there are two ways to submit notice data: as form data or as JSON data. Each has advantages and disadvantages described below.
+
+As Form Data
+------------
+
+Form data is useful for attaching files to the notice as the files can be included by name and location on a local drive.
+
+This is the suggested method as it is more efficient at attaching files, which are transmitted as binary data.
+
+**Sample using curl**
+
+In curl, use the @ symbol to specify a local file.
+
+```
+curl -kv \
+     -F "authentication_token=abc123" \
+     -F "notice[type]=Defamation" \
+     -F "notice[title]=Defamation report via form data" \
+     -F "notice[file_uploads_attributes][0][kind]=original" \
+     -F "notice[file_uploads_attributes][0][file]=@Defamation complaint.docx" \
+     -F "notice[works_attributes][0][infringing_urls_attributes][0][url]=http://www.bad.com/people/296" \
+     https://lumendatabase.org/notices
+```
+
+As JSON Data
+------------
+
+JSON data is better if you do not have to submit file attachments as the syntax is simpler.
+
+```
+curl -H "Accept: application/json" \
+     -H "Content-type: application/json" \
+     -d '{ "authentication_token": "abc123", "notice": { "type": "Defamation", "title": "Defamation report via JSON data" } }' \
+     https://lumendatabase.org/notices
+```
+
+Authentication
+==============
+
+Submissions through the API **must** be authenticated by including an Authentication Token. Tokens will be provided by Lumen upon request.
+
+The Authentication Token may be included as a parameter or header.
+
+* Form Data Parameter: `authentication_token`
+
+```
+curl -kv \
+     -F "authentication_token=abc123" \
+     -F "notice[type]=Defamation" \
+     https://lumendatabase.org/notices
+```
+
+* JSON Data Parameter: `authentication_token`
+
+```
+curl -H "Accept: application/json" \
+     -H "Content-type: application/json" \
+     -d '{ "authentication_token": "abc123", "notice": {...} }' \
+     'https://lumendatabase.org/notices'
+```
+
+* Request Header: `X-Authentication-Token`
+
+```
+curl -kv \
+     -H "X-Authentication-Token: abc123" \
+     -F "notice[type]=Defamation" \
+     https://lumendatabase.org/notices
+```
+
+```
+curl -H "Accept: application/json" \
+     -H "Content-type: application/json" \
+     -H "X-Authentication-Token: abc123" \
+     -d '{ "notice": {...} }' \
+     https://lumendatabase.org/notices
+```
+
+If the Authentication Token is missing or invalid, an empty response 
+will be returned with HTTP status 401 (Unauthorized).
+
+In the Example Requests below, we include `-v` as a flag for curl to make the fetching verbose.  
+In order to obtain more information, and for alternatives to `-v`, refer to the curl Unix man page
+by typing `man curl`.
+
+Example Request Using Entity Attributes
+=======================================
+
+form data
+---------
+
+```
+curl -kv \
+     -F "authentication_token=abc1234" \
+     -F "notice[type]=DMCA" \
+     -F "notice[title]=DMCA (Copyright) Complaint to Google" \
+     -F "notice[subject]=Infringement Notfication via Blogger Complaint" \
+     -F "notice[date_sent]=2014-07-04" \
+     -F "notice[date_received]=2014-07-04" \
+     -F "notice[source]=Online form" \
+     -F "notice[body]=Victim of Infringement requests removal of content on Blogger." \
+     -F "notice[topic_ids][]=19", \
+     -F "notice[topic_ids][]=27", \
+     -F "notice[tag_list]=movies, disney, youtube", \
+     -F "notice[jurisdiction_list]=US, CA", \
+     -F "notice[action_taken]=Partial", \
+     -F "notice[file_uploads_attributes][0][kind]=original" \
+     -F "notice[file_uploads_attributes][0][file]=@original_file.txt" \
+     -F "notice[file_uploads_attributes][1][kind]=supporting" \
+     -F "notice[file_uploads_attributes][1][file]=@supporting_file.txt" \
+     -F "notice[works_attributes][0][description]=Lion King Video" \
+     -F "notice[works_attributes][0][copyrighted_urls_attributes][0][url]=http://disney.com/lion_king.mp4" \
+     -F "notice[works_attributes][0][copyrighted_urls_attributes][0][url]=http://disney.com/lion_king.mov" \
+     -F "notice[works_attributes][0][infringing_urls_attributes][0][url]=http://youtube.com/bad_url_1" \
+     -F "notice[works_attributes][0][infringing_urls_attributes][0][url]=http://youtube.com/bad_url_2" \
+     -F "notice[works_attributes][0][infringing_urls_attributes][0][url]=http://youtube.com/bad_url_3" \
+     -F "notice[works_attributes][0][infringing_urls_attributes][0][url]=http://youtube.com/bad_url_4" \
+     -F "notice[works_attributes][0][infringing_urls_attributes][0][url]=http://youtube.com/bad_url_5" \
+     -F "notice[entity_notice_roles_attributes][0][name]=recipient" \
+     -F "notice[entity_notice_roles_attributes][0][entity_attributes][name]=Google" \
+     -F "notice[entity_notice_roles_attributes][0][entity_attributes][kind]=organization" \
+     -F "notice[entity_notice_roles_attributes][0][entity_attributes][address_line_1]=1600 Amphitheatre Parkway" \
+     -F "notice[entity_notice_roles_attributes][0][entity_attributes][city]=Mountain View" \
+     -F "notice[entity_notice_roles_attributes][0][entity_attributes][state]=CA" \
+     -F "notice[entity_notice_roles_attributes][0][entity_attributes][zip]=94043" \
+     -F "notice[entity_notice_roles_attributes][0][entity_attributes][country_code]=US" \
+     -F "notice[entity_notice_roles_attributes][1][name]=sender" \
+     -F "notice[entity_notice_roles_attributes][1][entity_attributes][name]=Joe Lawyer" \
+     -F "notice[entity_notice_roles_attributes][1][entity_attributes][kind]=individual" \
+     -F "notice[entity_notice_roles_attributes][1][entity_attributes][address_line_1]=1234 Anystreet St." \
+     -F "notice[entity_notice_roles_attributes][1][entity_attributes][city]=Anytown" \
+     -F "notice[entity_notice_roles_attributes][1][entity_attributes][state]=CA" \
+     -F "notice[entity_notice_roles_attributes][1][entity_attributes][zip]=94044" \
+     -F "notice[entity_notice_roles_attributes][1][entity_attributes][country_code]=US" \
+     https://lumendatabase.org/notices
+```
+
+JSON data
+---------
+
+```
+curl -v -H "Accept: application/json" -H "Content-type: application/json" 'https://lumendatabase.org/notices/' -d '{
+  "authentication_token": "abc123",
+  "notice": {
+    "title": "DMCA (Copyright) Complaint to Google",
+    "type": "DMCA",
+    "subject": "Infringement Notfication via Blogger Complaint",
+    "date_sent": "2013-05-22",
+    "date_received": "2013-05-23",
+    "source": "Online form",
+    "topic_ids": [19, 27],
+    "tag_list": "movies, disney, youtube",
+    "jurisdiction_list": "US, CA",
+    "action_taken": "Partial",
+    "works_attributes": [
+      {
+        "description": "Lion King Video",
+        "copyrighted_urls_attributes": [
+          { "url": "http://disney.com/lion_king.mp4" },
+          { "url": "http://disney.com/lion_king.mov" }
+        ],
+        "infringing_urls_attributes": [
+          { "url": "http://youtube.com/bad_url_1" },
+          { "url": "http://youtube.com/bad_url_2" },
+          { "url": "http://youtube.com/bad_url_3" },
+          { "url": "http://youtube.com/bad_url_4" },
+          { "url": "http://youtube.com/bad_url_5" }
+        ]
+      }
+    ],
+    "entity_notice_roles_attributes": [
+      {
+        "name": "recipient",
+        "entity_attributes": {
+          "name": "Google",
+          "kind": "organization",
+          "address_line_1": "1600 Amphitheatre Parkway",
+          "city": "Mountain View",
+          "state": "CA", 
+          "zip": "94043",
+          "country_code": "US"
+        }
+      },
+      {
+        "name": "sender",
+        "entity_attributes": {
+          "name": "Joe Lawyer",
+          "kind": "individual",
+          "address_line_1": "1234 Anystreet St.",
+          "city": "Anytown",
+          "state": "CA",
+          "zip": "94044",
+          "country_code": "US"
+        }
+      }
+    ]
+  }
+}' 
+```
+
+Example Request Using Entity ID
+===============================
+
+form data
+---------
+
+```
+curl -kv \
+     -F "authentication_token=abc1234" \
+     -F "notice[type]=DMCA" \
+     -F "notice[title]=DMCA (Copyright) Complaint to Google" \
+     -F "notice[subject]=Infringement Notfication via Blogger Complaint" \
+     -F "notice[date_sent]=2014-07-04" \
+     -F "notice[date_received]=2014-07-04" \
+     -F "notice[source]=Online form" \
+     -F "notice[body]=Victim of Infringement requests removal of content on Blogger." \
+     -F "notice[topic_ids][]=19", \
+     -F "notice[topic_ids][]=27", \
+     -F "notice[tag_list]=movies, disney, youtube", \
+     -F "notice[jurisdiction_list]=US, CA", \
+     -F "notice[action_taken]=Partial", \
+     -F "notice[file_uploads_attributes][0][kind]=original" \
+     -F "notice[file_uploads_attributes][0][file]=@original_file.txt" \
+     -F "notice[file_uploads_attributes][1][kind]=supporting" \
+     -F "notice[file_uploads_attributes][1][file]=@supporting_file.txt" \
+     -F "notice[works_attributes][0][description]=Lion King Video" \
+     -F "notice[works_attributes][0][copyrighted_urls_attributes][0][url]=http://disney.com/lion_king.mp4" \
+     -F "notice[works_attributes][0][copyrighted_urls_attributes][0][url]=http://disney.com/lion_king.mov" \
+     -F "notice[works_attributes][0][infringing_urls_attributes][0][url]=http://youtube.com/bad_url_1" \
+     -F "notice[works_attributes][0][infringing_urls_attributes][0][url]=http://youtube.com/bad_url_2" \
+     -F "notice[works_attributes][0][infringing_urls_attributes][0][url]=http://youtube.com/bad_url_3" \
+     -F "notice[works_attributes][0][infringing_urls_attributes][0][url]=http://youtube.com/bad_url_4" \
+     -F "notice[works_attributes][0][infringing_urls_attributes][0][url]=http://youtube.com/bad_url_5" \
+     -F "notice[entity_id]=1" \
+     https://lumendatabase.org/notices
+```
+
+JSON data
+=========
+
+```
+curl -v -H "Accept: application/json" -H "Content-type: application/json" 'https://lumendatabase.org/notices/' -d '{
+  "authentication_token": "abc123",
+  "notice": {
+    "title": "DMCA (Copyright) Complaint to Google",
+    "type": "DMCA",
+    "subject": "Infringement Notfication via Blogger Complaint",
+    "date_sent": "2013-05-22",
+    "date_received": "2013-05-23",
+    "source": "Online form",
+    "topic_ids": [19, 27],
+    "tag_list": "movies, disney, youtube",
+    "jurisdiction_list": "US, CA",
+    "action_taken": "Partial",
+    "works_attributes": [
+      {
+        "description": "Lion King Video",
+        "copyrighted_urls_attributes": [
+          { "url": "http://disney.com/lion_king.mp4" },
+          { "url": "http://disney.com/lion_king.mov" }
+        ],
+        "infringing_urls_attributes": [
+          { "url": "http://youtube.com/bad_url_1" },
+          { "url": "http://youtube.com/bad_url_2" },
+          { "url": "http://youtube.com/bad_url_3" },
+          { "url": "http://youtube.com/bad_url_4" },
+          { "url": "http://youtube.com/bad_url_5" }
+        ]
+      }
+    ],
+    "entity_id": 1
+  }
+}' 
+```
+
+Successful Responses
+====================
+
+Successful responses will have HTTP status 201 (Created) and include a
+`Location:` HTTP header with the location of the created object.
+
+Example
+-------
+
+**Note:** Unimportant headers have been removed.
+
+```
+HTTP/1.1 201 Created 
+Location: http://localhost:3000/notices/4
+Content-Type: application/json; charset=utf-8
+Cache-Control: max-age=0, private, must-revalidate
+Date: Wed, 05 Jun 2013 20:43:34 GMT
+Content-Length: 1
+```
+
+Unsuccessful responses
+-----------------------
+
+Unsuccessful responses will have HTTP status 422 (Unprocessable Entity) and
+include a JSON response enumerating the validation failures.
+
+Example
+-------
+
+```
+{
+  "works":["can't be blank"],
+  "entity_notice_roles":["can't be blank"],
+  "title":["can't be blank"]
+}
+```
+
+Notice Type Mapping
+===================
+
+All notices are added to the system through the API using the same named
+parameters (see **Create Notice** above). However, fields are "mapped"
+depending on the Notice Type when serialized as JSON through a search request
+or when requested individually.
+
+Mappings
+========
+
+CourtOrder
+-----------
+
+| Ingestion Field Name       | Mapped Field Name              | Removed?
+| ---                        | ---                            | ---
+| `body`                     | `explanation`                  |
+| `regulations`              | `laws_referenced`              |
+| `works.description`        | `works.subject_of_court_order` |
+| `works.infringing_urls`    | `works.targetted_urls`         |
+| `works.copyrighted_urls`   |                                | Yes
+
+DataProtection
+---------------
+
+| Ingestion Field Name       | Mapped Field Name                 | Removed?
+| ---                        | ---                               | ---
+| `body`                     | `legal_complaint`                 |
+| `works.description`        | `works.complaint`                 |
+| `works.infringing_urls`    | `works.urls_mentioned_in_request` |
+| `works.copyrighted_urls`   |                                   | Yes
+
+Defamation
+----------
+
+| Ingestion Field Name       | Mapped Field Name              | Removed?
+| ---                        | ---                            | ---
+| `body`                     | `legal_complaint`              |
+| `works.infringing_urls`    | `works.defamatory_urls`        |
+| `works.copyrighted_urls`   |                                | Yes
+
+DMCA
+----
+
+Attributes remain unchanged from ingestion.
+
+LawEnforcementRequest
+---------------------
+
+| Ingestion Field Name       | Mapped Field Name                        | Removed?
+| ---                        | ---                                      | ---
+| `body`                     | `explanation`                            |
+| `works.description`        | `works.subject_of_enforcement_request`   |
+| `works.infringing_urls`    | `works.urls_in_request`                  |
+| `works.copyrighted_urls`   | `works.original_work_urls`               |
+| `regulation_list`          | `regulations`                            |
+
+Other
+-----
+
+| Ingestion Field Name       | Mapped Field Name              | Removed?
+| ---                        | ---                            | ---
+| `body`                     | `explanation`                  |
+| `works.description`        | `works.complaint`              |
+| `works.infringing_urls`    | `works.problematic_urls`       |
+| `works.copyrighted_urls`   | `works.original_work_urls`     |
+
+PrivateInformation
+------------------
+
+| Ingestion Field Name       | Mapped Field Name                            | Removed?
+| ---                        | ---                                          | ---
+| `body`                     | `explanation`                                |
+| `works.description`        | `works.complaint`                            |
+| `works.infringing_urls`    | `works.urls_with_private_information`        |
+| `works.copyrighted_urls`   |                                              | Yes
+
+GovernmentRequest
+-----------------
+
+| Ingestion Field Name       | Mapped Field Name                            | Removed?
+| ---                        | ---                                          | ---
+| `body`                     | `explanation`                                |
+| `works.description`        | `works.subject`                              |
+| `works.infringing_urls`    | `works.urls_of_original_work`                |
+| `works.copyrighted_urls`   | `works.urls_mentioned_in_request`            |
+
+Trademark
+---------
+
+| Ingestion Field Name       | Mapped Field Name       | Removed?
+| ---                        | ---                     | ---
+| `mark_registration_number` |                         |
+| `works.description`        | `marks.description`     |
+| `works.infringing_urls`    | `marks.infringing_urls` |
+| `works.copyrighted_urls`   |                         | Yes
