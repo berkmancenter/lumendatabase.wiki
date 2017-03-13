@@ -1,6 +1,6 @@
 The Lumen API allows 3rd parties to search the database and, if the 3rd party has an submitter authentication token, submit new notices to Lumen Database.
 
-Searches are heavily throttled unless you have an authentication token. Please see [] for information about searching with an authentication token.
+Searches are heavily throttled unless you have an authentication token. Please see [Search Authentication](https://github.com/berkmancenter/lumendatabase/wiki/Lumen-API-Documentation#search-authentication) for information about searching with an authentication token.
 
 Request a notice
 ================
