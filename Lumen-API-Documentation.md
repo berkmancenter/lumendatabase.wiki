@@ -541,8 +541,8 @@ attributes and create serialized representations with logical attribute names.
 Please see **Notice Type Mapping** below, which defines what attributes are
 remapped for each Notice Type.
 
-An authentication token is required to submit via the API. Please ask
-Lumen staff for your authentication token.
+**An authentication token is required** to submit via the API. Please ask
+Lumen staff for your authentication token. Use of the the authentication token is described in the [Authentication](#authentication) section below.
 
 **Method**: `POST`
 
