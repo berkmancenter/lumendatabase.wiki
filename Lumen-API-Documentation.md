@@ -520,15 +520,27 @@ The Authentication Token may be included as a URL Parameter or as an HTTP Reques
 
 ```
 curl -kv https://lumendatabase.org/notices/1.json?authentication_token=abc123
+
+curl -kv https://lumendatabase.org/notices/search.json?authentication_token=abc123
 ```
 
 * HTTP Request Header: `X-Authentication-Token`
 
 ```
 curl -kv -H "X-Authentication-Token: abc123" https://lumendatabase.org/notices/1.json
+
+curl -kv -H "X-Authentication-Token: abc123" https://lumendatabase.org/notices/search.json
 ```
 
-If the Authentication Token is missing or invalid, the search will succeed unless you send too many requests in too short a time frame, at which point, the response will be returned with HTTP Status 403.
+If the Authentication Token is missing or invalid, the search will succeed unless you send too many requests in too short a time frame, at which point, the response will be returned with HTTP Status 423.
+
+Scripting
+=========
+
+Lumen Database does not offer packaged downloads of data but we also do not forbid researchers from writing scripts to perform searches or retrieve notice data. However, we do have a few suggestions that will help keep our system responsive and also help us if you run into any issues.
+
+0. Even though authenticated requests are not throttled, we ask that researchers please add a delay of **at least one second** between requests to Lumen Database.
+0. Either request .json endpoints or include the "Accept: application/json" header
 
 Create notice
 =============
