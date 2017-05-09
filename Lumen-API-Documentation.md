@@ -532,7 +532,7 @@ curl -kv -H "X-Authentication-Token: abc123" https://lumendatabase.org/notices/1
 curl -kv -H "X-Authentication-Token: abc123" https://lumendatabase.org/notices/search.json
 ```
 
-If the Authentication Token is missing or invalid, the search will succeed unless you send too many requests in too short a time frame, at which point, the response will be returned with HTTP Status 423.
+If the Authentication Token is missing or invalid, the search will succeed unless you send too many requests in too short a time frame, at which point, the response will be returned with HTTP Status 429.
 
 Scripting
 =========
