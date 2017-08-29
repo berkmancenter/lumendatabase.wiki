@@ -14,8 +14,10 @@ Example Request
 ---------------
 
 ```
-curl https://lumendatabase.org/notices/1.json
+curl -H "User-Agent: SomeUserAgentHere" https://lumendatabase.org/notices/1.json
+
 ```
+_**Note:** a custom user agent is required. Default user agents such as "curl" are blocked by our servers._
 
 Successful Responses
 --------------------
@@ -82,7 +84,7 @@ Request a list of Topics
 **Endpoint**: `https://lumendatabase.org/topics.json`
 
 ```
-curl https://lumendatabase.org/topics.json
+curl -H "User-Agent: SomeUserAgentHere" https://lumendatabase.org/topics.json
 ```
 
 Successful Responses
@@ -277,7 +279,7 @@ Example Successful Response
 **Note:** Some facet information has been omitted to keep examples brief.
 
 ```
-curl -H "Accept: application/json" -H "Content-type: application/json" 'https://lumendatabase.org/notices/search?term=star'
+curl -H "User-Agent: SomeUserAgentHere" -H "Accept: application/json" -H "Content-type: application/json" 'https://lumendatabase.org/notices/search?term=star'
 ```
 
 
@@ -450,7 +452,7 @@ Example Successful Response
 ---------------------------
 
 ```
-curl -H "Accept: application/json" -H "Content-type: application/json" 'https://lumendatabase.org/entities/search?term=joe&page=1'
+curl -H "User-Agent: SomeUserAgentHere" -H "Accept: application/json" -H "Content-type: application/json" 'https://lumendatabase.org/entities/search?term=joe&page=1'
 ```
 
 
@@ -519,17 +521,17 @@ The Authentication Token may be included as a URL Parameter or as an HTTP Reques
 * URL Parameter: `authentication_token`
 
 ```
-curl -kv https://lumendatabase.org/notices/1.json?authentication_token=abc123
+curl -kv -H "User-Agent: SomeUserAgentHere" https://lumendatabase.org/notices/1.json?authentication_token=abc123
 
-curl -kv https://lumendatabase.org/notices/search.json?authentication_token=abc123
+curl -kv -H "User-Agent: SomeUserAgentHere" https://lumendatabase.org/notices/search.json?authentication_token=abc123
 ```
 
 * HTTP Request Header: `X-Authentication-Token`
 
 ```
-curl -kv -H "X-Authentication-Token: abc123" https://lumendatabase.org/notices/1.json
+curl -kv -H "User-Agent: SomeUserAgentHere" -H "X-Authentication-Token: abc123" https://lumendatabase.org/notices/1.json
 
-curl -kv -H "X-Authentication-Token: abc123" https://lumendatabase.org/notices/search.json
+curl -kv -H "User-Agent: SomeUserAgentHere" -H "X-Authentication-Token: abc123" https://lumendatabase.org/notices/search.json
 ```
 
 If the Authentication Token is missing or invalid, the search will succeed unless you send too many requests in too short a time frame, at which point, the response will be returned with HTTP Status 429.
@@ -706,6 +708,7 @@ In curl, use the @ symbol to specify a local file.
 
 ```
 curl -kv \
+     -H "User-Agent: SomeUserAgentHere" \
      -F "authentication_token=abc123" \
      -F "notice[type]=Defamation" \
      -F "notice[title]=Defamation report via form data" \
@@ -721,7 +724,8 @@ As JSON Data
 JSON data is better if you do not have to submit file attachments as the syntax is simpler.
 
 ```
-curl -H "Accept: application/json" \
+curl -H "User-Agent: SomeUserAgentHere" \
+     -H "Accept: application/json" \
      -H "Content-type: application/json" \
      -d '{ "authentication_token": "abc123", "notice": { "type": "Defamation", "title": "Defamation report via JSON data" } }' \
      https://lumendatabase.org/notices
@@ -738,6 +742,7 @@ The Authentication Token may be included as a parameter or header.
 
 ```
 curl -kv \
+     -H "User-Agent: SomeUserAgentHere" \
      -F "authentication_token=abc123" \
      -F "notice[type]=Defamation" \
      https://lumendatabase.org/notices
@@ -746,7 +751,8 @@ curl -kv \
 * JSON Data Parameter: `authentication_token`
 
 ```
-curl -H "Accept: application/json" \
+curl -H "User-Agent: SomeUserAgentHere" \
+     -H "Accept: application/json" \
      -H "Content-type: application/json" \
      -d '{ "authentication_token": "abc123", "notice": {...} }' \
      'https://lumendatabase.org/notices'
@@ -756,13 +762,15 @@ curl -H "Accept: application/json" \
 
 ```
 curl -kv \
+     -H "User-Agent: SomeUserAgentHere" \
      -H "X-Authentication-Token: abc123" \
      -F "notice[type]=Defamation" \
      https://lumendatabase.org/notices
 ```
 
 ```
-curl -H "Accept: application/json" \
+curl -H "User-Agent: SomeUserAgentHere" \
+     -H "Accept: application/json" \
      -H "Content-type: application/json" \
      -H "X-Authentication-Token: abc123" \
      -d '{ "notice": {...} }' \
@@ -784,6 +792,7 @@ form data
 
 ```
 curl -kv \
+     -H "User-Agent: SomeUserAgentHere"
      -F "authentication_token=abc1234" \
      -F "notice[type]=DMCA" \
      -F "notice[title]=DMCA (Copyright) Complaint to Google" \
@@ -832,7 +841,7 @@ JSON data
 ---------
 
 ```
-curl -v -H "Accept: application/json" -H "Content-type: application/json" 'https://lumendatabase.org/notices/' -d '{
+curl -v -H "User-Agent: SomeUserAgentHere" -H "Accept: application/json" -H "Content-type: application/json" 'https://lumendatabase.org/notices/' -d '{
   "authentication_token": "abc123",
   "notice": {
     "title": "DMCA (Copyright) Complaint to Google",
@@ -899,6 +908,7 @@ form data
 
 ```
 curl -kv \
+     -H "User-Agent: SomeUserAgentHere" \
      -F "authentication_token=abc1234" \
      -F "notice[type]=DMCA" \
      -F "notice[title]=DMCA (Copyright) Complaint to Google" \
@@ -932,7 +942,7 @@ JSON data
 =========
 
 ```
-curl -v -H "Accept: application/json" -H "Content-type: application/json" 'https://lumendatabase.org/notices/' -d '{
+curl -v -H "User-Agent: SomeUserAgentHere" -H "Accept: application/json" -H "Content-type: application/json" 'https://lumendatabase.org/notices/' -d '{
   "authentication_token": "abc123",
   "notice": {
     "title": "DMCA (Copyright) Complaint to Google",
@@ -989,8 +999,11 @@ Content-Length: 1
 Unsuccessful responses
 -----------------------
 
-Unsuccessful responses will have HTTP status 422 (Unprocessable Entity) and
+Most unsuccessful responses will have HTTP status 422 (Unprocessable Entity) and
 include a JSON response enumerating the validation failures.
+
+If requests are too fast or too numerous, various other HTTP error codes may appear.  If these are persistent, feel free to contact us and we will look into it.  Be sure to include your IP address, user agent, and API key, if any.
+
 
 Example
 -------
