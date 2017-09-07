@@ -17,7 +17,7 @@ Example Request
 curl -H "User-Agent: SomeUserAgentHere" https://lumendatabase.org/notices/1.json
 
 ```
-_**Note:** a custom user agent is required. Default user agents such as "curl" are blocked by our servers._
+:warning: _**Note:** a custom user agent is required. Default user agents such as "curl" are blocked by our servers._
 
 Successful Responses
 --------------------
