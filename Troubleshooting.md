@@ -1,13 +1,19 @@
-# Error Pages
-**429 Too Many Requests, Too Quickly**: If you exceed the rate limit, you will encounter a 429 error.
+# Initial Steps
+When fetching pages on the site, please keep in mind that these requests must:
+* use a custom user agent -- default user agents like `curl`, `libcurl`, and `scrapertron5000` are blocked by default
+* follow the [rate limits](https://github.com/berkmancenter/lumendatabase/wiki/Troubleshooting#rate-limits) for the type of page you're requesting
+* not come from an IP that's [been blocked](https://github.com/berkmancenter/lumendatabase/wiki/Troubleshooting#no-i-really-exceeded-the-rate-limit)
 
-**420 Increase Your Calm**: If you exceed the search page rate limit, you will encounter a 420 error. <!-- blazing it strictly disallowed -->
+# Error Pages
+**429 Too Many Requests, Too Quickly**: If you exceed the [rate limit](https://github.com/berkmancenter/lumendatabase/wiki/Troubleshooting#rate-limits) or do not have a custom user-agent, you will encounter a 429 error as your request.
+
+**420 Increase Your Calm**: If you exceed the search page [rate limit](https://github.com/berkmancenter/lumendatabase/wiki/Troubleshooting#rate-limits), you will encounter a 420 error. <!-- blazing it strictly disallowed -->
 
 **404 Page Not Found**: You appear to be requesting a page that doesn't exist.
 
 **301 / 300 Page Redirect**: This can happen if you're attempting to fetch a page on the old ChillingEffects site, or one that has otherwise changed its URL.
 
-**500 Error**: You may have been automatically banned by the system for excessive scraping activity or unauthorized vulnerability testing.
+**500 Error**: You may have been automatically banned by the system for excessive scraping activity or unauthorized vulnerability testing. Contact us to resolve this issue.
 
 **502 / 503 Server Errors**: We are currently working on the site and it will be back online shortly. Thanks for your patience.
 
@@ -28,7 +34,7 @@ The rate limit resets every ten minutes.
 
 No, I *really* exceeded the rate limit... 
 -----------------------------------------
-We automatically ban IP addresses that 
+We automatically ban IP addresses that far exceed the average daily requests or that conduct unauthorized vulnerability testing.  Email us to resolve the ban.
 
 How many pages can I fetch?
 ---------------------------
@@ -45,3 +51,10 @@ However, if you require millions of notices, we _highly recommend_ narrowing the
 Can't you just give me a database dump or something?
 ----------------------------------------------------
 No. For privacy reasons, we cannot release unredacted copies of the database. For practical reasons, we cannot send terabytes of data to researchers upon request. We also do not currently offer torrents or other downloads of redacted data.
+
+# I am facing an issue that isn't mentioned here
+Please email us, and be sure to include:
+* Your API key, if any
+* Basic info about your research project, if applicable
+* Your IP address
+* Your custom user-agent
