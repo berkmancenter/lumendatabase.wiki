@@ -1,5 +1,17 @@
-Rate Limits
------------
+# Error Pages
+**429 Too Many Requests, Too Quickly**: If you exceed the rate limit, you will encounter a 429 error.
+
+**420 Increase Your Calm**: If you exceed the search page rate limit, you will encounter a 420 error. <!-- blazing it strictly disallowed -->
+
+**404 Page Not Found**: You appear to be requesting a page that doesn't exist.
+
+**301 / 300 Page Redirect**: This can happen if you're attempting to fetch a page on the old ChillingEffects site, or one that has otherwise changed its URL.
+
+**500 Error**: You may have been automatically banned by the system for excessive scraping activity or unauthorized vulnerability testing.
+
+**502 / 503 Server Errors**: We are currently working on the site and it will be back online shortly. Thanks for your patience.
+
+# Rate Limits
 To ensure that all visitors have equal access to the site, we've instituted the following rate limits on the Lumen Database:
 
 * For json files, up to 1 request per second
@@ -13,6 +25,10 @@ I exceeded the rate limit. Now what?
 The rate limit resets every ten minutes. 
 
 **Example**: Barb accidentally requested 10 JSON pages at once. The first will succeed and the other 9 will fail with a 429 error. She can retry in ten minutes.
+
+No, I *really* exceeded the rate limit... 
+-----------------------------------------
+We automatically ban IP addresses that 
 
 How many pages can I fetch?
 ---------------------------
