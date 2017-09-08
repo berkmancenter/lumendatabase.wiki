@@ -6,4 +6,9 @@ The Lumen Database collects and analyzes legal complaints and requests for remov
 Search and Automated Submissions Using the API
 ----------------------------------------------
 
-The main Lumen Database instance has an API that allows individuals and organizations that receive large numbers of notices to submit them without using the web interface. The API also provides an easy way for researchers to search the database. Members of the public can test the database, but will likely need to request an API key from the Lumen team in order to receive a token that provides full acess. To learn about the capabilities of the API you can consult the [[Lumen API Documentation]].
+The main Lumen Database instance has an API that allows individuals and organizations that receive large numbers of notices to submit them without using the web interface. The API also provides an easy way for researchers to search the database. Members of the public can test the database, but will likely need to request an API key from the Lumen team in order to receive a token that provides full access. To learn about the capabilities of the API you can consult the [[Lumen API Documentation]].
+
+Having Trouble?
+---------------
+
+If you encounter issues with the Lumen API, please take a look at the [[Troubleshooting]] page.
