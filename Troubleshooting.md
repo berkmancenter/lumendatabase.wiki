@@ -7,7 +7,7 @@ When fetching pages on the site, please keep in mind that these requests must:
 # Error Pages
 **429 Too Many Requests, Too Quickly**: If you exceed the [rate limit](https://github.com/berkmancenter/lumendatabase/wiki/Troubleshooting#rate-limits) or do not have a custom user-agent, you will encounter a 429 error as your request.
 
-**420 Increase Your Calm**: If you exceed the search page [rate limit](https://github.com/berkmancenter/lumendatabase/wiki/Troubleshooting#rate-limits), you will encounter a 420 error. <!-- blazing it strictly disallowed -->
+**420 Increase Your Calm**: If you exceed the search page [rate limit](https://github.com/berkmancenter/lumendatabase/wiki/Troubleshooting#rate-limits), you will encounter a 420 error. <!-- plz do not blaze our server thanks -->
 
 **404 Page Not Found**: You appear to be requesting a page that doesn't exist.
 
