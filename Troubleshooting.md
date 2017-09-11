@@ -34,7 +34,7 @@ The rate limit resets every ten minutes.
 
 No, I *really* exceeded the rate limit... 
 -----------------------------------------
-We automatically ban IP addresses that far exceed the average daily requests or that conduct unauthorized vulnerability testing.  Email us to resolve the ban.
+We automatically ban IP addresses that far exceed the average daily requests or that conduct unauthorized vulnerability testing.  [Email](team@lumendatabase.org) us to resolve the ban.
 
 How many pages can I fetch?
 ---------------------------
@@ -53,7 +53,7 @@ Can't you just give me a database dump or something?
 No. For privacy reasons, we cannot release unredacted copies of the database. For practical reasons, we cannot send terabytes of data to researchers upon request. We also do not currently offer torrents or other downloads of redacted data.
 
 # I am facing an issue that isn't mentioned here
-Please email us, and be sure to include:
+Please email us at team@lumendatabase.org, and be sure to include:
 * Your API key, if any
 * Basic info about your research project, if applicable
 * Your IP address
