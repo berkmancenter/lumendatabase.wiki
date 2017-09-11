@@ -50,7 +50,7 @@ However, if you require millions of notices, we _highly recommend_ narrowing the
 
 Can't you just give me a database dump or something?
 ----------------------------------------------------
-No. For privacy reasons, we cannot release unredacted copies of the database. For practical reasons, we cannot send terabytes of data to researchers upon request. We also do not currently offer torrents or other downloads of redacted data.
+No. For privacy reasons, we cannot release unredacted copies of the database. For practical reasons, we cannot send terabytes of data to researchers upon request. We also do not currently offer torrents or other downloads of redacted data aside from the website.
 
 # I am facing an issue that isn't mentioned here
 Please email us at team@lumendatabase.org, and be sure to include:
