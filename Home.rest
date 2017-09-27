@@ -11,4 +11,4 @@ The main Lumen Database instance has an API that allows individuals and organiza
 Having Trouble?
 ---------------
 
-If you encounter issues with the Lumen API, please take a look at the [[Troubleshooting]] page.  If you're facing an issue that isn't covered there, please feel free to contact us at team@lumendatabase.org
+If you encounter issues with the Lumen API, please take a look at the [[Troubleshooting]] page.  If you're facing an issue that isn't covered in our documentation, please feel free to contact us at team@lumendatabase.org
