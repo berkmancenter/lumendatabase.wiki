@@ -71,6 +71,9 @@ Example Successful Response
 }
 ```
 
+In cases where infringing or copyrighted URLs were not submitted to Lumen, the associated field will say `[
+{ "url": "No URL submitted" }]`.
+
 Unsuccessful Responses
 ----------------------
 
