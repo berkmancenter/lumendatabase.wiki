@@ -235,9 +235,10 @@ The Lumen website allows for paginatable full-text searches of notices and
 relevant metadata. Results are sorted with the most relevant at the top. Notice
 search results contain the same data as an individually-requested Notice, with
 an additional "score" field. "score" articulates how "relevant" this result is
-to the query term. Higher numbers are more relevant. If you do not have a 
-researcher API token you will limited to 25 results per request and 3 requests 
-per minute. Contact Lumen administrators to request a researcher token.
+to the query term. Higher numbers are more relevant.
+
+Anyone can search the site, but you will limited to 25 results per request and 3 requests 
+per minute unless you use an API token (see [Authentication](#authentication). With an API token, results can be extensive; consider requesting gzipped content (if using `curl`, add `-H "Accept-Encoding: gzip"`).
 
 Terms are joined with an 'OR' by default.
 
@@ -1118,3 +1119,4 @@ Lumen Database does not offer packaged downloads of data but we also do not forb
 
 0. Even though authenticated requests are not throttled, we ask that researchers please add a delay of **at least one second** between requests to Lumen Database.
 0. Either request `.json` endpoints or include the "Accept: application/json" header.
+0. Consider adding an accept-encoding header to indicate you prefer compressed results (in curl, `-H "Accept-Encoding: gzip"`).
