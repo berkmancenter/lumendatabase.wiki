@@ -11,14 +11,14 @@ Searches are heavily throttled unless you have an authentication token. Please s
     1. [Successful Responses](#successful-responses-1)
     1. [Example Successful Response](#example-successful-response-1)
 1. [Search Notices via Fulltext](#search-notices-via-fulltext)
-    1. [*-require-all Parameters](#-require-all-parameters)
-    1. [facets](#facets)
+    1. [`*-require-all` Parameters](#-require-all-parameters)
+    1. [Facets](#facets)
     1. [Successful Responses](#successful-responses-2)
     1. [Example Successful Response](#example-successful-response-2)
     1. [Example Unsuccessful Response](#example-unsuccessful-response)
 1. [Search for Entities via Fulltext](#search-for-entities-via-fulltext)
     1. [Successful Responses](#successful-responses-3)
-    1. [Example Successful Response](#example-successful-response-2)
+    1. [Example Successful Response](#example-successful-response-3)
     1. [Example Unsuccessful Response](#example-unsuccessful-response-1)
 1. [Search Authentication](#search-authentication)
 1. [Scripting](#scripting)
@@ -36,8 +36,8 @@ Searches are heavily throttled unless you have an authentication token. Please s
         1. [As Form Data](#as-form-data-2)
         1. [As JSON Data](#as-json-data-2)
 1. [Example Responses](#example-responses)
-    1. [Successful Responses](#successful-responses-5)
-    1. [Unsuccessful Responses](#unsuccessful-responses-2)
+    1. [Successful Responses](#successful-responses-4)
+    1. [Unsuccessful Responses](#unsuccessful-responses-1)
 1. [Notice Type Mapping](#notice-type-mapping)
     1. [CourtOrder](#courtorder)
     1. [DataProtection](#dataprotection)
@@ -218,7 +218,7 @@ Terms are joined with an 'OR' by default.
 | `per_page`                        | The number of results per page. Defaults to 10.
 | `sort_by`                         | One of `date_received asc`, `date_received desc`, `relevancy asc`, or `relevancy desc`. Defaults to `relevancy asc`.
 
-### `*-require-all` parameters
+### `*-require-all` Parameters
 
 Let's say we're searching for notices with "George Jetson" in the title.
 By default, the search engine will search for notices with "George OR Jetson".
@@ -1011,7 +1011,7 @@ Date: Wed, 05 Jun 2013 20:43:34 GMT
 Content-Length: 1
 ```
 
-## Unsuccessful Responses
+### Unsuccessful Responses
 
 Most unsuccessful responses will have HTTP status 422 (Unprocessable Entity) and
 include a JSON response enumerating the validation failures.
