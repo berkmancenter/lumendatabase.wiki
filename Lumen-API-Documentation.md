@@ -2,18 +2,100 @@ The Lumen API allows 3rd parties to search the database and, if the 3rd party ha
 
 Searches are heavily throttled unless you have an authentication token. Please see [Authentication](#authentication) for information about searching with an authentication token.
  
+1. [Authentication](#authentication)
 1. [Request a notice](#request-a-notice)
 1. [Request a List of Topics](#request-a-list-of-topics)
 1. [Search Notices via Fulltext](#search-notices-via-fulltext)
 1. [Search for Entities via Fulltext](#search-for-entities-via-fulltext)
-1. [Search Authentication](#search-authentication)
-1. [Scripting](#scripting)
 1. [Create Notice](#create-notice)
-1. [Submitting Data](#submitting-data)
-1. [Authentication](#authentication)
+1. [Submit Data](#submit-data)
 1. [Example Requests](#example-requests)
 1. [Example Responses](#example-responses)
 1. [Notice Type Mapping](#notice-type-mapping)
+1. [Scripting](#scripting)
+
+## Authentication
+
+Requests for notice data or searches through the API are permitted but heavily throttled without an Authentication Token. Submissions of data or notice creation through the API **must** be authenticated by including an Authentication Token.
+
+The Authentication Token may be included as a URL Parameter or as an HTTP Request Header.
+
+### Examples: Getting Data from Lumen
+
+* URL Parameter: `authentication_token`
+
+```
+curl -kv -H "User-Agent: SomeUserAgentHere" https://lumendatabase.org/notices/1.json?authentication_token=abc123
+
+curl -kv -H "User-Agent: SomeUserAgentHere" https://lumendatabase.org/notices/search.json?authentication_token=abc123
+
+curl -kv -H "User-Agent: SomeUserAgentHere" "https://lumendatabase.org/notices/search.json?sender_name=James+Tiberius+Kirk&authentication_token=abc123"
+```
+
+* HTTP Request Header: `X-Authentication-Token`
+
+```
+curl -kv -H "User-Agent: SomeUserAgentHere" -H "X-Authentication-Token: abc123" https://lumendatabase.org/notices/1.json
+
+curl -kv -H "User-Agent: SomeUserAgentHere" -H "X-Authentication-Token: abc123" https://lumendatabase.org/notices/search.json
+```
+
+### Examples: Sending Data to Lumen
+
+* Form Data Parameter: `authentication_token`
+
+```
+curl -kv \
+     -H "User-Agent: SomeUserAgentHere" \
+     -F "authentication_token=abc123" \
+     -F "notice[type]=Defamation" \
+     https://lumendatabase.org/notices
+```
+
+* JSON Data Parameter: `authentication_token`
+
+```
+curl -H "User-Agent: SomeUserAgentHere" \
+     -H "Accept: application/json" \
+     -H "Content-type: application/json" \
+     -d '{ "authentication_token": "abc123", "notice": {...} }' \
+     'https://lumendatabase.org/notices'
+```
+
+* Request Header: `X-Authentication-Token`
+
+```
+curl -kv \
+     -H "User-Agent: SomeUserAgentHere" \
+     -H "X-Authentication-Token: abc123" \
+     -F "notice[type]=Defamation" \
+     https://lumendatabase.org/notices
+```
+
+```
+curl -H "User-Agent: SomeUserAgentHere" \
+     -H "Accept: application/json" \
+     -H "Content-type: application/json" \
+     -H "X-Authentication-Token: abc123" \
+     -d '{ "notice": {...} }' \
+     https://lumendatabase.org/notices
+```
+
+### Troubleshooting
+_Did you get an HTTP 429 (Too Many Requests) response and a message saying you were browsing too fast?_
+
+Your API token is either missing or incorrectly applied. Check your request against the examples above.
+
+_Did you get a 'command not found' error using curl on the command line?_
+
+You may have to put the URL in quotes if it contains special characters.
+
+_Did you get an HTTP 401 (Unauthorized) response?_
+
+Your API token is either missing or incorrectly applied. Check your request against the examples above.
+
+### Getting an API token
+Email `team@lumendatabase.org` and describe your use case. Lumen API tokens are intended for research use only; please read the [API Terms of Use](https://lumendatabase.org/pages/api_terms) before requesting a token.
 
 ## Request a notice
 1. [Example request](#example-request)
@@ -519,44 +601,11 @@ curl -H "User-Agent: SomeUserAgentHere" -H "Accept: application/json" -H "Conten
 }
 ```
 
-## Search Authentication
-
-Requests for notice data or searches through the API are heavily throttled without an Authentication Token. Tokens will be provided by Lumen upon request.
-
-The Authentication Token may be included as a URL Parameter or as an HTTP Request Header.
-
-* URL Parameter: `authentication_token`
-
-```
-curl -kv -H "User-Agent: SomeUserAgentHere" https://lumendatabase.org/notices/1.json?authentication_token=abc123
-
-curl -kv -H "User-Agent: SomeUserAgentHere" https://lumendatabase.org/notices/search.json?authentication_token=abc123
-
-curl -kv -H "User-Agent: SomeUserAgentHere" "https://lumendatabase.org/notices/search.json?sender_name=James+Tiberius+Kirk&authentication_token=abc123"
-```
-
-* HTTP Request Header: `X-Authentication-Token`
-
-```
-curl -kv -H "User-Agent: SomeUserAgentHere" -H "X-Authentication-Token: abc123" https://lumendatabase.org/notices/1.json
-
-curl -kv -H "User-Agent: SomeUserAgentHere" -H "X-Authentication-Token: abc123" https://lumendatabase.org/notices/search.json
-```
-
-If the Authentication Token is missing or invalid, the search will succeed unless you send too many requests in too short a time frame, at which point, the response will be returned with HTTP Status 429.
-
-## Scripting
-
-Lumen Database does not offer packaged downloads of data but we also do not forbid researchers from writing scripts to perform searches or retrieve notice data. However, we do have a few suggestions that will help keep our system responsive and also help us if you run into any issues.
-
-0. Even though authenticated requests are not throttled, we ask that researchers please add a delay of **at least one second** between requests to Lumen Database.
-0. Either request .json endpoints or include the "Accept: application/json" header
-
 ## Create notice
 
 Submits a new Notice to the Lumen system.
 
-There are several different "Notice Types," these are essentially subclasses of
+There are several different "Notice Types"; these are essentially subclasses of
 the abstract Notice class.  "Notice Types" allow us to track notice-specific
 attributes and create serialized representations with logical attribute names.
 Please see [Notice Type Mapping](#notice-type-mapping), which defines what attributes are
@@ -653,7 +702,7 @@ authentication token used).
 
 **FileUpload**
 
-File uploading can only be used when submitting as form data. See the [Submitting Data](#submitting-data) section.
+File uploading can only be used when submitting as form data. See the [Submit Data](#submit-data) section.
 
 | Field             | Type   | Description
 | ---               | ---    | ---
@@ -696,11 +745,13 @@ Translate supports, and are currently:
 | vi  | Vietnamese         | yi  | Yiddish
 | yo  | Yoruba             | zh  | Chinese
 
-## Submitting Data
+## Submit Data
 1. [As Form Data](#as-form-data)
 1. [As JSON Data](#as-json-data)
 
 When creating a notice through the API, there are two ways to submit notice data: as form data or as JSON data. Each has advantages and disadvantages described below.
+
+Data submission **must** include an authentication token (see [Authentication](#authentication).
 
 ### As Form Data
 
@@ -735,58 +786,6 @@ curl -H "User-Agent: SomeUserAgentHere" \
      -d '{ "authentication_token": "abc123", "notice": { "type": "Defamation", "title": "Defamation report via JSON data" } }' \
      https://lumendatabase.org/notices
 ```
-
-## Authentication
-
-Submissions through the API **must** be authenticated by including an Authentication Token. Tokens will be provided by Lumen upon request.
-
-The Authentication Token may be included as a parameter or header.
-
-* Form Data Parameter: `authentication_token`
-
-```
-curl -kv \
-     -H "User-Agent: SomeUserAgentHere" \
-     -F "authentication_token=abc123" \
-     -F "notice[type]=Defamation" \
-     https://lumendatabase.org/notices
-```
-
-* JSON Data Parameter: `authentication_token`
-
-```
-curl -H "User-Agent: SomeUserAgentHere" \
-     -H "Accept: application/json" \
-     -H "Content-type: application/json" \
-     -d '{ "authentication_token": "abc123", "notice": {...} }' \
-     'https://lumendatabase.org/notices'
-```
-
-* Request Header: `X-Authentication-Token`
-
-```
-curl -kv \
-     -H "User-Agent: SomeUserAgentHere" \
-     -H "X-Authentication-Token: abc123" \
-     -F "notice[type]=Defamation" \
-     https://lumendatabase.org/notices
-```
-
-```
-curl -H "User-Agent: SomeUserAgentHere" \
-     -H "Accept: application/json" \
-     -H "Content-type: application/json" \
-     -H "X-Authentication-Token: abc123" \
-     -d '{ "notice": {...} }' \
-     https://lumendatabase.org/notices
-```
-
-If the Authentication Token is missing or invalid, an empty response 
-will be returned with HTTP status 401 (Unauthorized).
-
-In the [Example Requests](#example-requests), we include `-v` as a flag for curl to make the fetching verbose.  
-In order to obtain more information, and for alternatives to `-v`, refer to the curl Unix man page
-by typing `man curl`.
 
 ## Example Requests
 1. [Example Request Using Entity Attributes](#example-request-using-entity-attributes)
@@ -1108,3 +1107,10 @@ Attributes remain unchanged from ingestion.
 | `works.description`        | `marks.description`     |
 | `works.infringing_urls`    | `marks.infringing_urls` |
 | `works.copyrighted_urls`   |                         | Yes
+
+## Scripting
+
+Lumen Database does not offer packaged downloads of data but we also do not forbid researchers from writing scripts to perform searches or retrieve notice data. However, we do have a few suggestions that will help keep our system responsive and also help us if you run into any issues.
+
+0. Even though authenticated requests are not throttled, we ask that researchers please add a delay of **at least one second** between requests to Lumen Database.
+0. Either request `.json` endpoints or include the "Accept: application/json" header.
