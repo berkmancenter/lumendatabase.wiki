@@ -1,17 +1,62 @@
 The Lumen API allows 3rd parties to search the database and, if the 3rd party has an submitter authentication token, submit new notices to Lumen Database.
 
 Searches are heavily throttled unless you have an authentication token. Please see [Search Authentication](https://github.com/berkmancenter/lumendatabase/wiki/Lumen-API-Documentation#search-authentication) for information about searching with an authentication token.
+ 
+1. [Request a notice](#request-a-notice)
+    1. [Example request](#example-request)
+    1. [Successful Responses](#successful-responses)
+    1. [Example Successful Response](#example-successful-response)
+    1. [Unsuccessful Responses](#unsuccessful-responses)
+1. [Request a List of Topics](#request-a-list-of-topics)
+    1. [Successful Responses](#successful-responses-1)
+    1. [Example Successful Response](#example-successful-response-1)
+1. [Search Notices via Fulltext](#search-notices-via-fulltext)
+    1. [*-require-all Parameters](#-require-all-parameters)
+    1. [facets](#facets)
+    1. [Successful Responses](#successful-responses-2)
+    1. [Example Successful Response](#example-successful-response-2)
+    1. [Example Unsuccessful Response](#example-unsuccessful-response)
+1. [Search for Entities via Fulltext](#search-for-entities-via-fulltext)
+    1. [Successful Responses](#successful-responses-3)
+    1. [Example Successful Response](#example-successful-response-2)
+    1. [Example Unsuccessful Response](#example-unsuccessful-response-1)
+1. [Search Authentication](#search-authentication)
+1. [Scripting](#scripting)
+1. [Create Notice](#create-notice)
+    1. [Request](#request)
+1. [Submitting Data](#submitting-data)
+    1. [As Form Data](#as-form-data)
+    1. [As JSON Data](#as-json-data)
+1. [Authentication](#authentication)
+1. [Example Requests](#example-requests)
+    1. [Example Request Using Entity Attributes](#example-request-using-entity-attributes)
+        1. [As Form Data](#as-form-data-1)
+        1. [As JSON Data](#as-json-data-1)
+    1. [Example Request Using Entity ID](#example-request-using-entity-id)
+        1. [As Form Data](#as-form-data-2)
+        1. [As JSON Data](#as-json-data-2)
+1. [Example Responses](#example-responses)
+    1. [Successful Responses](#successful-responses-5)
+    1. [Unsuccessful Responses](#unsuccessful-responses-2)
+1. [Notice Type Mapping](#notice-type-mapping)
+    1. [CourtOrder](#courtorder)
+    1. [DataProtection](#dataprotection)
+    1. [Defamation](#defamation)
+    1. [DMCA](#dmca)
+    1. [GovernmentRequest](#governmentrequest)
+    1. [LawEnforcementRequest](#lawenforcementrequest)
+    1. [Other](#other)
+    1. [PrivateInformation](#privateinformation)
+    1. [Trademark](#trademark)
 
-Request a notice
-================
+## Request a notice
 
 **Method**: `GET`
 
 **Endpoint**: `https://lumendatabase.org/notices/<notice id>.json`
 
 
-Example Request
----------------
+### Example Request
 
 ```
 curl -H "User-Agent: SomeUserAgentHere" https://lumendatabase.org/notices/1.json
@@ -21,15 +66,13 @@ curl -H "User-Agent: SomeUserAgentHere" https://lumendatabase.org/notices/1.json
 
 You may have to put the URL in quotes if it contains special characters.
 
-Successful Responses
---------------------
+### Successful Responses
 
 Return a JSON-encoded representation of selected notice attributes.  **Notice
 Types** will have mapped attributes applied, and be under a root key
 articulating their type.
 
-Example Successful Response
----------------------------
+### Example Successful Response
 
 ```
 {
@@ -75,13 +118,11 @@ Example Successful Response
 
 In cases where infringing or copyrighted URLs were not submitted to Lumen, the associated field will say `[{ "url": "No URL submitted" }]`.
 
-Unsuccessful Responses
-----------------------
+### Unsuccessful Responses
 
 Return a 404 HTTP status header.
 
-Request a list of Topics
-========================
+## Request a list of Topics
 
 **Method**: GET
 
@@ -91,8 +132,7 @@ Request a list of Topics
 curl -H "User-Agent: SomeUserAgentHere" https://lumendatabase.org/topics.json
 ```
 
-Successful Responses
---------------------
+### Successful Responses
 
 Return a JSON-encoded array of topics, including the following attributes:
 
@@ -102,8 +142,7 @@ Return a JSON-encoded array of topics, including the following attributes:
 | `name`     | String     | The topic name
 | `parent_id`| Integer    | The parent `topic_id` of this topic, or "null" if this is a root topic.
 
-Example Successful Response
----------------------------
+### Example Successful Response
 
 ```
 {
@@ -127,8 +166,7 @@ Example Successful Response
 }
 ```
 
-Search notices via fulltext
-===========================
+## Search notices via fulltext
 
 The Lumen website allows for paginatable full-text searches of notices and
 relevant metadata. Results are sorted with the most relevant at the top. Notice
@@ -180,28 +218,25 @@ Terms are joined with an 'OR' by default.
 | `per_page`                        | The number of results per page. Defaults to 10.
 | `sort_by`                         | One of `date_received asc`, `date_received desc`, `relevancy asc`, or `relevancy desc`. Defaults to `relevancy asc`.
 
-`*-require-all` parameters
---------------------------
+### `*-require-all` parameters
 
-Let's say we're searching for notices with "George Jetsen" in the title.
-By default, the search engine will search for notices with "George OR Jetsen".
+Let's say we're searching for notices with "George Jetson" in the title.
+By default, the search engine will search for notices with "George OR Jetson".
 
 If you include 'title-require-all=yes' in your query, then the search engine will
-search for notices with "George AND Jetsen" in the title, narrowing down your
+search for notices with "George AND Jetson" in the title, narrowing down your
 results considerably.
 
 The various `*-require-all` parameters need a non-null value to be enabled -
 "true" or "yes" are both acceptable.
 
-Facets
-------
+### Facets
 
 See below for more information about available facets. You can get an idea of
 how facets are formatted by submitting facet-less fulltext queries and then
 inspecting the **Facets** metadata returned by the search.
 
-Successful Responses
---------------------
+### Successful Responses
 
 Return a JSON-encoded hash including an array of notices and metadata about the
 search results.
@@ -277,15 +312,13 @@ documentation for more information. We only return the 10 most populous facets.
 | `to_str`        | String   | A textual representation of the end of this facet.
 | `count`         | Integer  | The number of documents that fall in this facet.
 
-Example Successful Response
----------------------------
+### Example Successful Response
 
 **Note:** Some facet information has been omitted to keep examples brief.
 
 ```
 curl -H "User-Agent: SomeUserAgentHere" -H "Accept: application/json" -H "Content-type: application/json" 'https://lumendatabase.org/notices/search?term=star'
 ```
-
 
 ```
 {
@@ -381,7 +414,6 @@ curl -H "User-Agent: SomeUserAgentHere" -H "Accept: application/json" -H "Conten
 Example Unsuccessful Response
 -----------------------------
 
-
 ```
 {
   "notices": [ ],
@@ -400,8 +432,7 @@ Example Unsuccessful Response
 }
 ```
 
-Search for Entities via fulltext
-================================
+## Search for Entities via fulltext
 
 The Lumen database allows for paginatable full-text searches of Entities, useful
 to select existing entities during notice creation. For information about
@@ -420,8 +451,7 @@ pagination metadata, please see 'Search notices via fulltext'
 | `per_page`        | The number of results per page. Defaults to 10.
 
 
-Successful Responses
---------------------
+### Successful Responses
 
 Return a JSON-encoded hash including an array of entities and metadata about
 the search results.
@@ -447,13 +477,8 @@ the search results.
 | `url`             | string             |
 | `city`            | string             |
 
-Successful Responses
---------------------
 
-Return a JSON-encoded representation of selected entity attributes.
-
-Example Successful Response
----------------------------
+### Example Successful Response
 
 ```
 curl -H "User-Agent: SomeUserAgentHere" -H "Accept: application/json" -H "Content-type: application/json" 'https://lumendatabase.org/entities/search?term=joe&page=1'
@@ -493,8 +518,7 @@ curl -H "User-Agent: SomeUserAgentHere" -H "Accept: application/json" -H "Conten
 }
 ```
 
-Example Unsuccessful Response
------------------------------
+### Example Unsuccessful Response
 
 ```
 {
@@ -515,8 +539,7 @@ Example Unsuccessful Response
 }
 ```
 
-Search Authentication
-=====================
+## Search Authentication
 
 Requests for notice data or searches through the API are heavily throttled without an Authentication Token. Tokens will be provided by Lumen upon request.
 
@@ -542,16 +565,14 @@ curl -kv -H "User-Agent: SomeUserAgentHere" -H "X-Authentication-Token: abc123" 
 
 If the Authentication Token is missing or invalid, the search will succeed unless you send too many requests in too short a time frame, at which point, the response will be returned with HTTP Status 429.
 
-Scripting
-=========
+## Scripting
 
 Lumen Database does not offer packaged downloads of data but we also do not forbid researchers from writing scripts to perform searches or retrieve notice data. However, we do have a few suggestions that will help keep our system responsive and also help us if you run into any issues.
 
 0. Even though authenticated requests are not throttled, we ask that researchers please add a delay of **at least one second** between requests to Lumen Database.
 0. Either request .json endpoints or include the "Accept: application/json" header
 
-Create notice
-=============
+## Create notice
 
 Submits a new Notice to the Lumen system.
 
@@ -568,8 +589,7 @@ Lumen staff for your authentication token. Use of the the authentication token i
 
 **Endpoint**: `https://lumendatabase.org/notices`
 
-Request
--------
+### Request
 
 | Field                  | Type   | Description
 | ---                    | ---    | ---
@@ -696,13 +716,11 @@ Translate supports, and are currently:
 | vi  | Vietnamese         | yi  | Yiddish
 | yo  | Yoruba             | zh  | Chinese
 
-Submitting Data
-===============
+## Submitting Data
 
 When creating a notice through the API, there are two ways to submit notice data: as form data or as JSON data. Each has advantages and disadvantages described below.
 
-As Form Data
-------------
+### As Form Data
 
 Form data is useful for attaching files to the notice as the files can be included by name and location on a local drive.
 
@@ -724,8 +742,7 @@ curl -kv \
      https://lumendatabase.org/notices
 ```
 
-As JSON Data
-------------
+### As JSON Data
 
 JSON data is better if you do not have to submit file attachments as the syntax is simpler.
 
@@ -737,8 +754,7 @@ curl -H "User-Agent: SomeUserAgentHere" \
      https://lumendatabase.org/notices
 ```
 
-Authentication
-==============
+## Authentication
 
 Submissions through the API **must** be authenticated by including an Authentication Token. Tokens will be provided by Lumen upon request.
 
@@ -790,11 +806,11 @@ In the Example Requests below, we include `-v` as a flag for curl to make the fe
 In order to obtain more information, and for alternatives to `-v`, refer to the curl Unix man page
 by typing `man curl`.
 
-Example Request Using Entity Attributes
-=======================================
+## Example Requests
 
-form data
----------
+### Example Request Using Entity Attributes
+
+#### As Form Data
 
 ```
 curl -kv \
@@ -843,8 +859,7 @@ curl -kv \
      https://lumendatabase.org/notices
 ```
 
-JSON data
----------
+#### As JSON Data
 
 ```
 curl -v -H "User-Agent: SomeUserAgentHere" -H "Accept: application/json" -H "Content-type: application/json" 'https://lumendatabase.org/notices/' -d '{
@@ -906,11 +921,9 @@ curl -v -H "User-Agent: SomeUserAgentHere" -H "Accept: application/json" -H "Con
 }' 
 ```
 
-Example Request Using Entity ID
-===============================
+### Example Request Using Entity ID
 
-form data
----------
+#### As Form Data
 
 ```
 curl -kv \
@@ -944,8 +957,7 @@ curl -kv \
      https://lumendatabase.org/notices
 ```
 
-JSON data
-=========
+#### As JSON data
 
 ```
 curl -v -H "User-Agent: SomeUserAgentHere" -H "Accept: application/json" -H "Content-type: application/json" 'https://lumendatabase.org/notices/' -d '{
@@ -981,15 +993,12 @@ curl -v -H "User-Agent: SomeUserAgentHere" -H "Accept: application/json" -H "Con
   }
 }' 
 ```
+## Example Responses
 
-Successful Responses
-====================
+### Successful Responses
 
 Successful responses will have HTTP status 201 (Created) and include a
 `Location:` HTTP header with the location of the created object.
-
-Example
--------
 
 **Note:** Unimportant headers have been removed.
 
@@ -1002,17 +1011,12 @@ Date: Wed, 05 Jun 2013 20:43:34 GMT
 Content-Length: 1
 ```
 
-Unsuccessful responses
------------------------
+## Unsuccessful Responses
 
 Most unsuccessful responses will have HTTP status 422 (Unprocessable Entity) and
 include a JSON response enumerating the validation failures.
 
 If requests are too fast or too numerous, various other HTTP error codes may appear.  If these are persistent, feel free to contact us and we will look into it.  Be sure to include your IP address, user agent, and API key, if any.
-
-
-Example
--------
 
 ```
 {
@@ -1022,19 +1026,14 @@ Example
 }
 ```
 
-Notice Type Mapping
-===================
+## Notice Type Mapping
 
 All notices are added to the system through the API using the same named
 parameters (see **Create Notice** above). However, fields are "mapped"
 depending on the Notice Type when serialized as JSON through a search request
 or when requested individually.
 
-Mappings
-========
-
-CourtOrder
------------
+### CourtOrder
 
 | Ingestion Field Name       | Mapped Field Name              | Removed?
 | ---                        | ---                            | ---
@@ -1044,8 +1043,7 @@ CourtOrder
 | `works.infringing_urls`    | `works.targetted_urls`         |
 | `works.copyrighted_urls`   |                                | Yes
 
-DataProtection
----------------
+### DataProtection
 
 | Ingestion Field Name       | Mapped Field Name                 | Removed?
 | ---                        | ---                               | ---
@@ -1054,8 +1052,7 @@ DataProtection
 | `works.infringing_urls`    | `works.urls_mentioned_in_request` |
 | `works.copyrighted_urls`   |                                   | Yes
 
-Defamation
-----------
+### Defamation
 
 | Ingestion Field Name       | Mapped Field Name              | Removed?
 | ---                        | ---                            | ---
@@ -1063,13 +1060,20 @@ Defamation
 | `works.infringing_urls`    | `works.defamatory_urls`        |
 | `works.copyrighted_urls`   |                                | Yes
 
-DMCA
-----
+### DMCA
 
 Attributes remain unchanged from ingestion.
 
-LawEnforcementRequest
----------------------
+### GovernmentRequest
+
+| Ingestion Field Name       | Mapped Field Name                            | Removed?
+| ---                        | ---                                          | ---
+| `body`                     | `explanation`                                |
+| `works.description`        | `works.subject`                              |
+| `works.infringing_urls`    | `works.urls_of_original_work`                |
+| `works.copyrighted_urls`   | `works.urls_mentioned_in_request`            |
+
+### LawEnforcementRequest
 
 | Ingestion Field Name       | Mapped Field Name                        | Removed?
 | ---                        | ---                                      | ---
@@ -1079,8 +1083,7 @@ LawEnforcementRequest
 | `works.copyrighted_urls`   | `works.original_work_urls`               |
 | `regulation_list`          | `regulations`                            |
 
-Other
------
+### Other
 
 | Ingestion Field Name       | Mapped Field Name              | Removed?
 | ---                        | ---                            | ---
@@ -1089,8 +1092,7 @@ Other
 | `works.infringing_urls`    | `works.problematic_urls`       |
 | `works.copyrighted_urls`   | `works.original_work_urls`     |
 
-PrivateInformation
-------------------
+### PrivateInformation
 
 | Ingestion Field Name       | Mapped Field Name                            | Removed?
 | ---                        | ---                                          | ---
@@ -1099,18 +1101,7 @@ PrivateInformation
 | `works.infringing_urls`    | `works.urls_with_private_information`        |
 | `works.copyrighted_urls`   |                                              | Yes
 
-GovernmentRequest
------------------
-
-| Ingestion Field Name       | Mapped Field Name                            | Removed?
-| ---                        | ---                                          | ---
-| `body`                     | `explanation`                                |
-| `works.description`        | `works.subject`                              |
-| `works.infringing_urls`    | `works.urls_of_original_work`                |
-| `works.copyrighted_urls`   | `works.urls_mentioned_in_request`            |
-
-Trademark
----------
+### Trademark
 
 | Ingestion Field Name       | Mapped Field Name       | Removed?
 | ---                        | ---                     | ---
