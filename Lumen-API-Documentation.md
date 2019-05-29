@@ -19,6 +19,8 @@ curl -H "User-Agent: SomeUserAgentHere" https://lumendatabase.org/notices/1.json
 ```
 :warning: _**Note:** a custom user agent is required. Default user agents such as "curl" are blocked by our servers._
 
+You may have to put the URL in quotes if it contains special characters.
+
 Successful Responses
 --------------------
 
@@ -526,6 +528,8 @@ The Authentication Token may be included as a URL Parameter or as an HTTP Reques
 curl -kv -H "User-Agent: SomeUserAgentHere" https://lumendatabase.org/notices/1.json?authentication_token=abc123
 
 curl -kv -H "User-Agent: SomeUserAgentHere" https://lumendatabase.org/notices/search.json?authentication_token=abc123
+
+curl -kv -H "User-Agent: SomeUserAgentHere" "https://lumendatabase.org/notices/search.json?sender_name=James+Tiberius+Kirk&authentication_token=abc123"
 ```
 
 * HTTP Request Header: `X-Authentication-Token`
