@@ -1,55 +1,25 @@
 The Lumen API allows 3rd parties to search the database and, if the 3rd party has an submitter authentication token, submit new notices to Lumen Database.
 
-Searches are heavily throttled unless you have an authentication token. Please see [Search Authentication](https://github.com/berkmancenter/lumendatabase/wiki/Lumen-API-Documentation#search-authentication) for information about searching with an authentication token.
+Searches are heavily throttled unless you have an authentication token. Please see [Authentication](#authentication) for information about searching with an authentication token.
  
 1. [Request a notice](#request-a-notice)
-    1. [Example request](#example-request)
-    1. [Successful Responses](#successful-responses)
-    1. [Example Successful Response](#example-successful-response)
-    1. [Unsuccessful Responses](#unsuccessful-responses)
 1. [Request a List of Topics](#request-a-list-of-topics)
-    1. [Successful Responses](#successful-responses-1)
-    1. [Example Successful Response](#example-successful-response-1)
 1. [Search Notices via Fulltext](#search-notices-via-fulltext)
-    1. [`*-require-all` Parameters](#-require-all-parameters)
-    1. [Facets](#facets)
-    1. [Successful Responses](#successful-responses-2)
-    1. [Example Successful Response](#example-successful-response-2)
-    1. [Example Unsuccessful Response](#example-unsuccessful-response)
 1. [Search for Entities via Fulltext](#search-for-entities-via-fulltext)
-    1. [Successful Responses](#successful-responses-3)
-    1. [Example Successful Response](#example-successful-response-3)
-    1. [Example Unsuccessful Response](#example-unsuccessful-response-1)
 1. [Search Authentication](#search-authentication)
 1. [Scripting](#scripting)
 1. [Create Notice](#create-notice)
-    1. [Request](#request)
 1. [Submitting Data](#submitting-data)
-    1. [As Form Data](#as-form-data)
-    1. [As JSON Data](#as-json-data)
 1. [Authentication](#authentication)
 1. [Example Requests](#example-requests)
-    1. [Example Request Using Entity Attributes](#example-request-using-entity-attributes)
-        1. [As Form Data](#as-form-data-1)
-        1. [As JSON Data](#as-json-data-1)
-    1. [Example Request Using Entity ID](#example-request-using-entity-id)
-        1. [As Form Data](#as-form-data-2)
-        1. [As JSON Data](#as-json-data-2)
 1. [Example Responses](#example-responses)
-    1. [Successful Responses](#successful-responses-4)
-    1. [Unsuccessful Responses](#unsuccessful-responses-1)
 1. [Notice Type Mapping](#notice-type-mapping)
-    1. [CourtOrder](#courtorder)
-    1. [DataProtection](#dataprotection)
-    1. [Defamation](#defamation)
-    1. [DMCA](#dmca)
-    1. [GovernmentRequest](#governmentrequest)
-    1. [LawEnforcementRequest](#lawenforcementrequest)
-    1. [Other](#other)
-    1. [PrivateInformation](#privateinformation)
-    1. [Trademark](#trademark)
 
 ## Request a notice
+1. [Example request](#example-request)
+1. [Successful Responses](#successful-responses)
+1. [Example Successful Response](#example-successful-response)
+1. [Unsuccessful Responses](#unsuccessful-responses)
 
 **Method**: `GET`
 
@@ -123,6 +93,8 @@ In cases where infringing or copyrighted URLs were not submitted to Lumen, the a
 Return a 404 HTTP status header.
 
 ## Request a list of Topics
+1. [Successful Responses](#successful-responses-1)
+1. [Example Successful Response](#example-successful-response-1)
 
 **Method**: GET
 
@@ -167,6 +139,11 @@ Return a JSON-encoded array of topics, including the following attributes:
 ```
 
 ## Search notices via fulltext
+1. [`*-require-all` Parameters](#-require-all-parameters)
+1. [Facets](#facets)
+1. [Successful Responses](#successful-responses-2)
+1. [Example Successful Response](#example-successful-response-2)
+1. [Example Unsuccessful Response](#example-unsuccessful-response)
 
 The Lumen website allows for paginatable full-text searches of notices and
 relevant metadata. Results are sorted with the most relevant at the top. Notice
@@ -250,7 +227,7 @@ search results.
 
 | Field           | Type      | Description
 | ---             | ---       | ---
-| `query`         | Query     | The search query meta information. See **Query** below.
+| `query`         | Query     | The search query meta information. See **Query**.
 | `facets`        | Facet     | How the result set "falls" into metadata facets. See **Facets**
 | `current_page`  | Integer   | The page number of the current set of results.
 | `next_page`     | Integer   | The page number of the next set of results, or `null` if this is the last page.
@@ -433,10 +410,13 @@ Example Unsuccessful Response
 ```
 
 ## Search for Entities via fulltext
+1. [Successful Responses](#successful-responses-3)
+1. [Example Successful Response](#example-successful-response-3)
+1. [Example Unsuccessful Response](#example-unsuccessful-response-1)
 
 The Lumen database allows for paginatable full-text searches of Entities, useful
 to select existing entities during notice creation. For information about
-pagination metadata, please see 'Search notices via fulltext'
+pagination metadata, please see [Search notices via fulltext](#search-notices-via-fulltext).
 
 **Method**: `GET`
 
@@ -579,11 +559,11 @@ Submits a new Notice to the Lumen system.
 There are several different "Notice Types," these are essentially subclasses of
 the abstract Notice class.  "Notice Types" allow us to track notice-specific
 attributes and create serialized representations with logical attribute names.
-Please see **Notice Type Mapping** below, which defines what attributes are
+Please see [Notice Type Mapping](#notice-type-mapping), which defines what attributes are
 remapped for each Notice Type.
 
 **An authentication token is required** to submit via the API. Please ask
-Lumen staff for your authentication token. Use of the the authentication token is described in the [Authentication](#authentication) section below.
+Lumen staff for your authentication token. Use of the the authentication token is described in the [Authentication](#authentication) section.
 
 **Method**: `POST`
 
@@ -594,7 +574,7 @@ Lumen staff for your authentication token. Use of the the authentication token i
 | Field                  | Type   | Description
 | ---                    | ---    | ---
 | `notice`               | Notice | Required
-| `authentication_token` | string | See Authentication Section
+| `authentication_token` | string | See [Authentication](#authentication)
 
 **Notice**
 
@@ -610,7 +590,7 @@ Lumen staff for your authentication token. Use of the the authentication token i
 | `language`                         | string             | A two character language code. See "Language" below for the list.
 | `date_received`                    | string             | Any parseable time value, e.g. "2013-05-21", "2013-05-21 10:01:01 -04:00"
 | `source`                           | string             | How did you receive this notice - mail? online form?
-| `topic_ids`                        | [int]              | An array of integers representing `topic_ids` - See **Request a list of Topics** below.
+| `topic_ids`                        | [int]              | An array of integers representing `topic_ids` - See [Request a list of Topics](#request-a-list-of-topics).
 | `tag_list`                         | string             | Comma separated tags, spaces are OK. Automatically lowercased.
 | `regulation_list`                  | string             | Comma separated regulations / laws relevant to this notice, spaces are OK. Automatically lowercased. Only available for CourtOrder, and LawEnforcementRequest notice types.
 | `jurisidiction_list`               | string             | Comma separated list of jurisdictions, spaces are OK.
@@ -673,7 +653,7 @@ authentication token used).
 
 **FileUpload**
 
-File uploading can only be used when submitting as form data. See the **Submitting Data** section below.
+File uploading can only be used when submitting as form data. See the [Submitting Data](#submitting-data) section.
 
 | Field             | Type   | Description
 | ---               | ---    | ---
@@ -717,6 +697,8 @@ Translate supports, and are currently:
 | yo  | Yoruba             | zh  | Chinese
 
 ## Submitting Data
+1. [As Form Data](#as-form-data)
+1. [As JSON Data](#as-json-data)
 
 When creating a notice through the API, there are two ways to submit notice data: as form data or as JSON data. Each has advantages and disadvantages described below.
 
@@ -802,11 +784,17 @@ curl -H "User-Agent: SomeUserAgentHere" \
 If the Authentication Token is missing or invalid, an empty response 
 will be returned with HTTP status 401 (Unauthorized).
 
-In the Example Requests below, we include `-v` as a flag for curl to make the fetching verbose.  
+In the [Example Requests](#example-requests), we include `-v` as a flag for curl to make the fetching verbose.  
 In order to obtain more information, and for alternatives to `-v`, refer to the curl Unix man page
 by typing `man curl`.
 
 ## Example Requests
+1. [Example Request Using Entity Attributes](#example-request-using-entity-attributes)
+    1. [As Form Data](#as-form-data-1)
+    1. [As JSON Data](#as-json-data-1)
+1. [Example Request Using Entity ID](#example-request-using-entity-id)
+    1. [As Form Data](#as-form-data-2)
+    1. [As JSON Data](#as-json-data-2)
 
 ### Example Request Using Entity Attributes
 
@@ -994,6 +982,8 @@ curl -v -H "User-Agent: SomeUserAgentHere" -H "Accept: application/json" -H "Con
 }' 
 ```
 ## Example Responses
+1. [Successful Responses](#successful-responses-4)
+1. [Unsuccessful Responses](#unsuccessful-responses-1)
 
 ### Successful Responses
 
@@ -1027,9 +1017,18 @@ If requests are too fast or too numerous, various other HTTP error codes may app
 ```
 
 ## Notice Type Mapping
+1. [CourtOrder](#courtorder)
+1. [DataProtection](#dataprotection)
+1. [Defamation](#defamation)
+1. [DMCA](#dmca)
+1. [GovernmentRequest](#governmentrequest)
+1. [LawEnforcementRequest](#lawenforcementrequest)
+1. [Other](#other)
+1. [PrivateInformation](#privateinformation)
+1. [Trademark](#trademark)
 
 All notices are added to the system through the API using the same named
-parameters (see **Create Notice** above). However, fields are "mapped"
+parameters (see [Create Notice](#create-notice)). However, fields are "mapped"
 depending on the Notice Type when serialized as JSON through a search request
 or when requested individually.
 
