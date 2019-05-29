@@ -3,7 +3,7 @@ The Lumen API allows 3rd parties to search the database and, if the 3rd party ha
 Searches are heavily throttled unless you have an authentication token. Please see [Authentication](#authentication) for information about searching with an authentication token.
  
 1. [Authentication](#authentication)
-1. [Request a notice](#request-a-notice)
+1. [Request a Notice](#request-a-notice)
 1. [Request a List of Topics](#request-a-list-of-topics)
 1. [Search Notices via Fulltext](#search-notices-via-fulltext)
 1. [Search for Entities via Fulltext](#search-for-entities-via-fulltext)
@@ -15,10 +15,14 @@ Searches are heavily throttled unless you have an authentication token. Please s
 1. [Scripting](#scripting)
 
 ## Authentication
+1. [Examples: Getting Data From Lumen](#examples-getting-data-from-lumen)
+1. [Examples: Sending Data to Lumen](#examples-sending-data-to-lumen)
+1. [Troubleshooting](#troubleshooting)
+1. [Getting an API Token](#getting-an-api-token)
 
 Requests for notice data or searches through the API are permitted but heavily throttled without an Authentication Token. Submissions of data or notice creation through the API **must** be authenticated by including an Authentication Token.
 
-The Authentication Token may be included as a URL Parameter or as an HTTP Request Header.
+The Authentication Token may be included as a URL Parameter, an HTTP Request Header, or (when submitting data) as form data or JSON data.
 
 ### Examples: Getting Data from Lumen
 
@@ -97,7 +101,7 @@ Your API token is either missing or incorrectly applied. Check your request agai
 ### Getting an API token
 Email `team@lumendatabase.org` and describe your use case. Lumen API tokens are intended for research use only; please read the [API Terms of Use](https://lumendatabase.org/pages/api_terms) before requesting a token.
 
-## Request a notice
+## Request a Notice
 1. [Example request](#example-request)
 1. [Successful Responses](#successful-responses)
 1. [Example Successful Response](#example-successful-response)
