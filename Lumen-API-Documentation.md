@@ -13,6 +13,7 @@ Searches are heavily throttled unless you have an authentication token. Please s
 1. [Example Responses](#example-responses)
 1. [Notice Type Mapping](#notice-type-mapping)
 1. [Scripting](#scripting)
+1. [Troubleshooting](https://github.com/berkmancenter/lumendatabase/wiki/Troubleshooting)
 
 ## Authentication
 1. [Examples: Getting Data From Lumen](#examples-getting-data-from-lumen)
