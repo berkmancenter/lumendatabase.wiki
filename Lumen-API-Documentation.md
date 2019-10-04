@@ -25,6 +25,8 @@ The sample code below is provided for your convenience but will need to be modif
 
 Requests for notice data or searches through the API are permitted but heavily throttled without an Authentication Token. Submissions of data or notice creation through the API **must** be authenticated by including an Authentication Token.
 
+With an authentication token, data requests are still throttled, but at a much higher limit (approximately one request per second). This limit was chosen to protect server resources while rarely or never interfering with most researchers' uses. However, if you are making a large number of automated requests, please `sleep` for at least one second between requests to avoid hitting the cap.
+
 The Authentication Token may be included as a URL Parameter, an HTTP Request Header, or (when submitting data) as form data or JSON data.
 
 ### Examples: Getting Data from Lumen
@@ -1120,6 +1122,5 @@ Attributes remain unchanged from ingestion.
 
 Lumen Database does not offer packaged downloads of data but we also do not forbid researchers from writing scripts to perform searches or retrieve notice data. However, we do have a few suggestions that will help keep our system responsive and also help us if you run into any issues.
 
-0. Even though authenticated requests are not throttled, we ask that researchers please add a delay of **at least one second** between requests to Lumen Database.
 0. Either request `.json` endpoints or include the "Accept: application/json" header.
 0. Consider adding an accept-encoding header to indicate you prefer compressed results (in curl, `-H "Accept-Encoding: gzip"`).
