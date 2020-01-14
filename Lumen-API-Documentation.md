@@ -279,7 +279,7 @@ Terms are joined with an 'OR' by default.
 | `principal_name_facet`            | Filter on `principal_name` facet
 | `recipient_name_facet`            | Filter on `recipient_name` facet
 | `tag_list_facet`                  | Filter on a tag
-| `country_code_facet`              | Filter on the recipient's country code
+| `country_code_facet`              | Filter on the submitter's country code
 | `language_facet`                  | Filter on the notice language code
 | `action_taken_facet`              | Filter on the `action_taken` facet
 | `date_received_facet`             | The date range (in microseconds since the unix epoc) separated by ".."
