@@ -674,13 +674,13 @@ Lumen staff for your authentication token. Use of the the authentication token i
 
 | Field          | Type     | Description
 | ---            | ---      | ---
-| `url`          | string   | A URL that represents the original work.
+| `url`          | string   | A URL that represents the original work. 8 kilobyte limit.
 
 **InfringingUrl**
 
 | Field          | Type     | Description
 | ---            | ---      | ---
-| `url`          | string   | A URL that infringes upon the Work
+| `url`          | string   | A URL that infringes upon the Work.  8 kilobyte limit.
 
 **EntityNoticeRole**
 
@@ -761,7 +761,7 @@ Translate supports, and are currently:
 
 When creating a notice through the API, there are two ways to submit notice data: as form data or as JSON data. Each has advantages and disadvantages described below.
 
-Data submission **must** include an authentication token (see [Authentication](#authentication).
+Data submission **must** include an authentication token (see [Authentication](#authentication)).
 
 ### As Form Data
 
