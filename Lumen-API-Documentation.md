@@ -507,12 +507,13 @@ Example Unsuccessful Response
 1. [Example Unsuccessful Response](#example-unsuccessful-response-1)
 
 The Lumen database allows for paginatable full-text searches of Entities, useful
-to select existing entities during notice creation. For information about
-pagination metadata, please see [Search notices via fulltext](#search-notices-via-fulltext).
+to select existing entities during notice creation. This method is only available via the API,
+not the web site. For information about pagination metadata, please see
+[Search notices via fulltext](#search-notices-via-fulltext).
 
 **Method**: `GET`
 
-**Endpoint**: `https://lumendatabase.org/entities/search?term=url_escaped_query&page=1`
+**Endpoint**: `https://lumendatabase.org/entities/search.json?term=url_escaped_query&page=1`
 
 **Parameters**
 
