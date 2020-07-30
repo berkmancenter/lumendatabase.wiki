@@ -643,7 +643,7 @@ Lumen staff for your authentication token. Use of the the authentication token i
 | Field                              | Type               | Description
 | ---                                | ---                | ---
 | `title`                            | string             | Required
-| `type`                             | string             | Required: one of 'CourtOrder', 'DataProtection', 'Defamation', 'DMCA', 'LawEnforcementRequest', 'Other', 'PrivateInformation', 'GovernmentRequest', or 'Trademark'
+| `type`                             | string             | Required: one of 'Counternotice', 'CourtOrder', 'DataProtection', 'Defamation', 'DMCA', 'LawEnforcementRequest', 'Other', 'PrivateInformation', 'GovernmentRequest', or 'Trademark'
 | `subject`                          | string             | Optional. A short description of the notice and its contents. E.g. "DMCA Notice Regarding Photographs" or "Court Order From Paris Court Re: Hate Speech"
 | `body`                             | string             | Optional. Use this field to submit any additional text provided by the complainant that does not belong properly in any other notice field.  No sensitive information or PII should be included here. E.g., Phone numbers, street addresses, allegedly defamatory language, etc.
 | `date_sent`                        | string             | Any parseable time value, e.g. "2013-05-21", "2013-05-21 10:01:01 -04:00"
@@ -1027,6 +1027,7 @@ If requests are too fast or too numerous, various other HTTP error codes may app
 ```
 
 ## Notice Type Mapping
+1. [Counternotice](#counternotice)
 1. [CourtOrder](#courtorder)
 1. [DataProtection](#dataprotection)
 1. [Defamation](#defamation)
@@ -1041,6 +1042,9 @@ All notices are added to the system through the API using the same named
 parameters (see [Create Notice](#create-notice)). However, fields are "mapped"
 depending on the Notice Type when serialized as JSON through a search request
 or when requested individually.
+
+### Counternotice
+Attributes remain unchanged from ingestion.
 
 ### CourtOrder
 
@@ -1125,3 +1129,4 @@ Lumen Database does not offer packaged downloads of data but we also do not forb
 
 0. Either request `.json` endpoints or include the "Accept: application/json" header.
 0. Consider adding an accept-encoding header to indicate you prefer compressed results (in curl, `-H "Accept-Encoding: gzip"`).
+0. Make sure you are using your authentication token to avoid rate limiting.
