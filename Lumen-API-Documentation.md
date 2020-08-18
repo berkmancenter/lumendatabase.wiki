@@ -284,7 +284,7 @@ Terms are joined with an 'OR' by default.
 | `country_code_facet`              | Filter on the submitter's country code
 | `language_facet`                  | Filter on the notice language code
 | `action_taken_facet`              | Filter on the `action_taken` facet
-| `date_received_facet`             | The date range (in microseconds since the unix epoc) separated by ".."
+| `date_received_facet`             | The date range (in microseconds since the unix epoc) separated by "..", e.g. `1546344000000000..1546603200000000`, see [Epoch format](#epoch-format)
 | `page`                            | The page you're requesting - defaults to the first page of results.
 | `per_page`                        | The number of results per page. Defaults to 10.
 | `sort_by`                         | One of `date_received asc`, `date_received desc`, `relevancy asc`, or `relevancy desc`. Defaults to `relevancy asc`.
@@ -339,7 +339,7 @@ search results.
 | `sender_name_facet`     | String    | The `sender_name` value if this facet was submitted in this search.
 | `recipient_name_facet`  | String    | The `recipient_name` value if this facet was submitted in this search.
 | `topic_facet`           | String    | The `topic` value if this facet was submitted in this search.
-| `date_received_facet`   | String    | The date range used (in microseconds since the unix epoc) separated by ".."
+| `date_received_facet`   | String    | The date range used (in microseconds since the unix epoc) separated by "..", e.g. `1546344000000000..1546603200000000`, see [Epoch format](#epoch-format)
 | `tag_list_facet`        | String    | The `tag_list` value if this facet was submitted in this search.
 | `country_code_facet`    | String    | The `country_code` value if this facet was submitted in this search.
 | `language_facet`        | String    | The `language` value if this facet was submitted in this search.
@@ -377,8 +377,8 @@ documentation for more information. We only return the 10 most populous facets.
 
 | Field           | Type     | Description
 | ---             | ---      | ---
-| `from`          | Integer  | The start of this facet, in unix epoc microseconds.
-| `to`            | Integer  | The end of this facet, in unix epoc microseconds.
+| `from`          | Integer  | The start of this facet, in unix epoc microseconds, e.g. `1546344000000000`, see [Epoch format](#epoch-format)
+| `to`            | Integer  | The end of this facet, in unix epoc microseconds, e.g. `1546603200000000`, see [Epoch format](#epoch-format)
 | `from_str`      | String   | A textual representation of the start of this facet.
 | `to_str`        | String   | A textual representation of the end of this facet.
 | `count`         | Integer  | The number of documents that fall in this facet.
@@ -1124,6 +1124,14 @@ Attributes remain unchanged from ingestion.
 | `works.description`        | `marks.description`     |
 | `works.infringing_urls`    | `marks.infringing_urls` |
 | `works.copyrighted_urls`   |                         | Yes
+
+## Epoch format
+
+In some of the facets we use the Unix epoch time format (https://en.wikipedia.org/wiki/Unix_time) in microseconds.
+
+An easy way to convert time from a human-readable format to epoch is using the https://www.epochconverter.com website. Use the converter to convert it to milliseconds and then multiply the result by 1000.
+
+`Tuesday, 1 January 2019 12:00:00` = `1546344000000 milliseconds` x `1000` = **1546344000000000 microseconds**
 
 ## Scripting
 
