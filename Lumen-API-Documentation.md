@@ -232,6 +232,7 @@ Return a JSON-encoded array of topics, including the following attributes:
 ## Search notices via fulltext
 1. [`*-require-all` Parameters](#-require-all-parameters)
 1. [Facets](#facets)
+1. [Troubleshooting very large searches](#troubleshooting-very-large-searches)
 1. [Successful Responses](#successful-responses-2)
 1. [Example Successful Response](#example-successful-response-2)
 1. [Example Unsuccessful Response](#example-unsuccessful-response)
@@ -306,6 +307,12 @@ The various `*-require-all` parameters need a non-null value to be enabled -
 See below for more information about available facets. You can get an idea of
 how facets are formatted by submitting facet-less fulltext queries and then
 inspecting the **Facets** metadata returned by the search.
+
+### Troubleshooting very large searches
+
+Searches with a very large number of results (e.g. "DMCA") may fail. If this happens, you will see the URL for your search in the address bar, but a "REQUEST REFUSED (500)" error in the page.
+
+Fix this by narrowing your search. For instance, add a date facet to the end of the URL, such as `&date_received_facet=1586404800000.0..1602216000000.0`. This example yields results from April 9, 2020, through October 9, 2020. See [Epoch format](#epoch-format) below for how to generate good numbers for this facet, or simply append this example to your URL and you should be taken back to a search results page which you can then tweak as you wish.
 
 ### Successful Responses
 
