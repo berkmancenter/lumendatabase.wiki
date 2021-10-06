@@ -346,7 +346,7 @@ search results.
 | `sender_name_facet`     | String    | The `sender_name` value if this facet was submitted in this search.
 | `recipient_name_facet`  | String    | The `recipient_name` value if this facet was submitted in this search.
 | `topic_facet`           | String    | The `topic` value if this facet was submitted in this search.
-| `date_received_facet`   | String    | The date range used (in milliseconds since the unix epoch) separated by "..", e.g. `1546344000000000..1546603200000000`, see [Epoch format](#epoch-format)
+| `date_received_facet`   | String    | The date range used (in milliseconds since the unix epoch) separated by "..", e.g. `1546344000000..1546603200000`, see [Epoch format](#epoch-format)
 | `tag_list_facet`        | String    | The `tag_list` value if this facet was submitted in this search.
 | `country_code_facet`    | String    | The `country_code` value if this facet was submitted in this search.
 | `language_facet`        | String    | The `language` value if this facet was submitted in this search.
