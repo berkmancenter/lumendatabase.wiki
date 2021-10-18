@@ -246,7 +246,7 @@ to the query term. Higher numbers are more relevant.
 Anyone can search the site, but you will limited to 25 results per request and 3 requests 
 per minute unless you use an API token (see [Authentication](#authentication). With an API token, results can be extensive; consider requesting gzipped content (if using `curl`, add `-H "Accept-Encoding: gzip"`).
 
-Lumen is unable to return past the 20,000th result due to limitations in Elasticsearch. This means that querying deeper than `page=2000` (with the default `per_page` of 10) will fail.
+Lumen is unable to return past the 10,000th result due to limitations in Elasticsearch. This means that querying deeper than `page=1000` (with the default `per_page` of 10) will fail.
 
 Terms are joined with an 'OR' by default.
 
