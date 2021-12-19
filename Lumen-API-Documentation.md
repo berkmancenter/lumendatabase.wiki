@@ -1,6 +1,6 @@
 The Lumen API allows 3rd parties to search the database and, if the 3rd party has an submitter authentication token, submit new notices to Lumen Database.
 
-Searches are heavily throttled unless you have an authentication token. Please see [Authentication](#authentication) for information about searching with an authentication token.
+Searches are disabled unless you have an authentication token. Please see [Authentication](#authentication) for information about searching with an authentication token.
 
 The sample code below is provided for your convenience but will need to be modified for your use case. Unfortunately Lumen is unable to offer programming assistance.
  
@@ -23,7 +23,7 @@ The sample code below is provided for your convenience but will need to be modif
 1. [Troubleshooting](#troubleshooting)
 1. [Getting an API Token](#getting-an-api-token)
 
-Requests for notice data or searches through the API are permitted but heavily throttled without an Authentication Token. Submissions of data or notice creation through the API **must** be authenticated by including an Authentication Token.
+Requests for notice data or searches through the API are not permitted without an Authentication Token. Submissions of data or notice creation through the API **must** be authenticated by including an Authentication Token.
 
 With an authentication token, data requests are still throttled, but at a much higher limit (approximately one request per second). This limit was chosen to protect server resources while rarely or never interfering with most researchers' uses. However, if you are making a large number of automated requests, please `sleep` for at least one second between requests to avoid hitting the cap.
 
