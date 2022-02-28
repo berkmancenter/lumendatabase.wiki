@@ -669,6 +669,7 @@ Lumen staff for your authentication token. Use of the the authentication token i
 | `works_attributes`                 | [Work]             | A list of Works
 | `entity_notice_roles_attributes`   | [EntityNoticeRole] | A list of EntityNoticeRoles
 | `file_uploads_attributes`          | [FileUpload]       | A list of FileUploads
+| `case_id_number`                   | int                | Optional, a court case number, specific to the `CourtOrder` type
 
 **Work**
 
