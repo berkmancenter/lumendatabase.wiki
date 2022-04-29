@@ -51,24 +51,14 @@ curl -kv -H "User-Agent: SomeUserAgentHere" -H "X-Authentication-Token: abc123" 
 
 ### Examples: Sending Data to Lumen
 
-* Form Data Parameter: `authentication_token`
-
-```
-curl -kv \
-     -H "User-Agent: SomeUserAgentHere" \
-     -F "authentication_token=abc123" \
-     -F "notice[type]=Defamation" \
-     https://lumendatabase.org/notices
-```
-
-* JSON Data Parameter: `authentication_token`
+* URL Parameter: `authentication_token`
 
 ```
 curl -H "User-Agent: SomeUserAgentHere" \
      -H "Accept: application/json" \
      -H "Content-type: application/json" \
-     -d '{ "authentication_token": "abc123", "notice": {...} }' \
-     'https://lumendatabase.org/notices'
+     -d '{ "notice": {...} }' \
+     'https://lumendatabase.org/notices?authentication_token=abc123'
 ```
 
 * Request Header: `X-Authentication-Token`
