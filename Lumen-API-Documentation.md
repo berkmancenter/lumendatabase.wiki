@@ -776,7 +776,7 @@ In curl, use the @ symbol to specify a local file.
 ```
 curl -kv \
      -H "User-Agent: SomeUserAgentHere" \
-     -F "authentication_token=abc123" \
+     -H "X-Authentication-Token: abc123" \
      -F "notice[type]=Defamation" \
      -F "notice[title]=Defamation report via form data" \
      -F "notice[file_uploads_attributes][0][kind]=original" \
@@ -792,8 +792,9 @@ JSON data is better if you do not have to submit file attachments as the syntax 
 ```
 curl -H "User-Agent: SomeUserAgentHere" \
      -H "Accept: application/json" \
+     -H "X-Authentication-Token: abc123" \
      -H "Content-type: application/json" \
-     -d '{ "authentication_token": "abc123", "notice": { "type": "Defamation", "title": "Defamation report via JSON data" } }' \
+     -d '{ "notice": { "type": "Defamation", "title": "Defamation report via JSON data" } }' \
      https://lumendatabase.org/notices
 ```
 
@@ -812,7 +813,7 @@ curl -H "User-Agent: SomeUserAgentHere" \
 ```
 curl -kv \
      -H "User-Agent: SomeUserAgentHere"
-     -F "authentication_token=abc1234" \
+     -H "X-Authentication-Token: abc123" \
      -F "notice[type]=DMCA" \
      -F "notice[title]=DMCA (Copyright) Complaint to Google" \
      -F "notice[subject]=Infringement Notfication via Blogger Complaint" \
@@ -859,8 +860,12 @@ curl -kv \
 #### As JSON Data
 
 ```
-curl -v -H "User-Agent: SomeUserAgentHere" -H "Accept: application/json" -H "Content-type: application/json" 'https://lumendatabase.org/notices/' -d '{
-  "authentication_token": "abc123",
+curl -v \
+  -H "User-Agent: SomeUserAgentHere" \
+  -H "Accept: application/json" \
+  -H "Content-type: application/json" \
+  'https://lumendatabase.org/notices/' \
+  -d '{
   "notice": {
     "title": "DMCA (Copyright) Complaint to Google",
     "type": "DMCA",
@@ -925,7 +930,7 @@ curl -v -H "User-Agent: SomeUserAgentHere" -H "Accept: application/json" -H "Con
 ```
 curl -kv \
      -H "User-Agent: SomeUserAgentHere" \
-     -F "authentication_token=abc1234" \
+     -H "X-Authentication-Token: abc123" \
      -F "notice[type]=DMCA" \
      -F "notice[title]=DMCA (Copyright) Complaint to Google" \
      -F "notice[subject]=Infringement Notfication via Blogger Complaint" \
@@ -957,8 +962,13 @@ curl -kv \
 #### As JSON data
 
 ```
-curl -v -H "User-Agent: SomeUserAgentHere" -H "Accept: application/json" -H "Content-type: application/json" 'https://lumendatabase.org/notices/' -d '{
-  "authentication_token": "abc123",
+curl -v \
+  -H "User-Agent: SomeUserAgentHere" \
+  -H "Accept: application/json" \
+  -H "Content-type: application/json" \
+  -H "X-Authentication-Token: abc123" \
+  'https://lumendatabase.org/notices/' \
+  -d '{
   "notice": {
     "title": "DMCA (Copyright) Complaint to Google",
     "type": "DMCA",
