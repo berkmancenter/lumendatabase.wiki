@@ -690,7 +690,12 @@ Lumen staff for your authentication token. Use of the the authentication token i
 | `entity_id`          | integer | (Optional) The ID of an existing entity. You should not specify the `entity_attributes` values below if you include `entity_id` here.
 | `entity_attributes`  | Entity  | A new entity that has this role on this notice. If you specify `entity_attributes`, you should not specify an `entity_id`
 
-*Note*: If not explicitly provided, submitter and recipient entities will be
+*Note*:
+If not explicitly provided, recipient entities will be
+assigned based on the user performing the submission (as identified by the
+authentication token used).
+
+The submitter entity will `always` be
 assigned based on the user performing the submission (as identified by the
 authentication token used).
 
