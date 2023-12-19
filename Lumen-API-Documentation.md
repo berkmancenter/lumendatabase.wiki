@@ -266,6 +266,7 @@ Terms are joined with an 'OR' by default.
 | `works`                           | Search within a work's description
 | `works-require-all`               | If present, all words in the `works` query are required for a notice to be considered a match.
 | `action_taken`                    | Search based on the action taken on a notice.
+| `entities_country_codes`          | Search within country codes of all notice's entities
 | `topic_facet`                     | Filter on topics facet
 | `sender_name_facet`               | Filter on `sender_name` facet
 | `principal_name_facet`            | Filter on `principal_name` facet
