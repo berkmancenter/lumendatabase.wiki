@@ -345,9 +345,9 @@ search results.
 
 Facets aggregate documents along specific metadata. [See the elasticsearch
 documentation for more information on
-facets](http://www.elasticsearch.org/guide/reference/api/search/facets/).
+facets](https://www.elastic.co/guide/en/app-search/current/facets.html).
 
-Currently we're using [terms](http://www.elasticsearch.org/guide/reference/api/search/facets/terms-facet/) and [range](http://www.elasticsearch.org/guide/reference/api/search/facets/range-facet/) facets.
+Currently we're using [value](https://www.elastic.co/guide/en/app-search/current/facets.html#facets-value-facet) and [range](https://www.elastic.co/guide/en/app-search/current/facets.html#facets-range-facet) facets.
 
 | Facet                     | Facet Type | Description
 | ---                       | ---        | ---
