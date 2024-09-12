@@ -276,6 +276,7 @@ Terms are joined with an 'OR' by default.
 | `language_facet`                  | Filter on the notice language code
 | `action_taken_facet`              | Filter on the `action_taken` facet
 | `date_received_facet`             | The date range (in milliseconds since the unix epoch) separated by "..", e.g. `1546344000000..1546603200000`, see [Epoch format](#epoch-format)
+| `date_submitted`                  | The date range (in milliseconds since the unix epoch) separated by "..", e.g. `1546344000000..1546603200000`, see [Epoch format](#epoch-format)
 | `page`                            | The page you're requesting - defaults to the first page of results.
 | `per_page`                        | The number of results per page. Defaults to 10.
 | `sort_by`                         | One of `date_received asc`, `date_received desc`, `relevancy asc`, or `relevancy desc`. Defaults to `relevancy asc`.
