@@ -247,7 +247,7 @@ Terms are joined with an 'OR' by default.
 
 | Parameters                        | Description
 | ---                               | ---
-| `term`                            | The full-text query term
+| `term`                            | The full-text query term. To perform exact searches, enclose your search term in double quotes (""). This ensures that the search engine looks for the exact phrase as it is written. Searching for `"full-text query"` will return results containing precisely this phrase.
 | `term-require-all`                | If present, all words in the `term` query are required for a notice to be considered a match.
 | `title`                           | Search in the `title` field
 | `title-require-all`               | If present, all words in the `title` query are required for a notice to be considered a match.
