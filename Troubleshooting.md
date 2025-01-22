@@ -1,3 +1,6 @@
+> [!WARNING]  
+> This page can be outdated. The latest version of the documentation is located here: https://berkman-klein-center.gitbook.io/lumen-database.
+
 # Initial Steps
 When fetching pages on the site, please keep in mind that these requests must:
 * follow the [rate limits](https://github.com/berkmancenter/lumendatabase/wiki/Troubleshooting#rate-limits) for the type of page you're requesting, or else be authenticated (via [API authentication](https://github.com/berkmancenter/lumendatabase/wiki/Lumen-API-Documentation#authentication) for scripted requests, or logging in to the site for manual requests)
