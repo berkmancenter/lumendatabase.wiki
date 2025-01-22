@@ -1,3 +1,6 @@
+> [!WARNING]  
+> This page can be outdated. The latest version of the documentation is located here: https://berkman-klein-center.gitbook.io/lumen-database.
+
 # URL Formats
 
 A search for notices including the term "Lumen" looks like this: https://www.lumendatabase.org/notices/search?
