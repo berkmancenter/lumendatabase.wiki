@@ -1,3 +1,6 @@
+> [!WARNING]  
+> This page can be outdated. The latest version of the documentation is located here: https://berkman-klein-center.gitbook.io/lumen-database.
+
 Welcome to the Lumen Database wiki!
 -----------------------------------
 
