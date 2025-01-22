@@ -1,3 +1,6 @@
+> [!WARNING]  
+> This page can be outdated. The latest version of the documentation is located here: https://berkman-klein-center.gitbook.io/lumen-database.
+
 The Lumen API allows 3rd parties to search the database and, if the 3rd party has an submitter authentication token, submit new notices to Lumen Database.
 
 Searches are disabled unless you have an authentication token. Please see [Authentication](#authentication) for information about searching with an authentication token.
